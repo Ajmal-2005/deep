@@ -1,0 +1,2722 @@
+==============================================================================
+ITA03 MOBILE COMPUTING – LAB MANUAL ANSWERS (EX-01 to EX-27)
+==============================================================================
+
+How to find an answer: press Ctrl+F and type the experiment number exactly as EX-07 (always two digits), or a keyword such as Handoff, Erlang, AODV.
+
+Figma (EX-01 to EX-15): paste the text inside each *Prompt* box into Figma Make (or Figma AI "First Draft"). Every prompt gives the exact frame size, coordinates, colours, fonts and text from the manual's figure, so the output matches the figure. If the AI changes anything, the same prompt is a precise spec to fix it by hand.
+
+Python (EX-16 to EX-21): code has no comments; console outputs were run and match the manual digit for digit.
+
+OMNeT++ (EX-22 to EX-27): complete NED + omnetpp.ini (+ Python analysis) for OMNeT++ 6.1, INET 4.5.4, Simu5G 1.3.0, checked against those source releases. The analysis scripts were tested; the simulations themselves were not run here.
+
+==============================================================================
+INDEX
+==============================================================================
+
+  No. | Tool | Experiment
+  EX-01 | Figma | Interactive Diagram of a Basic Cellular System
+  EX-02 | Figma | Interactive Diagram of the Evolution from 1G to 5G
+  EX-03 | Figma | Flowchart of the Network Switching Subsystem (NSS)
+  EX-04 | Figma | Flowchart of GPRS Operation
+  EX-05 | Figma | Visual Representation of Mobile Network Protocol Stacks
+  EX-06 | Figma | Visual Representation of Multiple Access Techniques
+  EX-07 | Figma | Simulation of a Handoff Scenario
+  EX-08 | Figma | Infographic on the Public Land Mobile Network (PLMN)
+  EX-09 | Figma | Infographic Comparing Mobile Communication and Mobile Computing
+  EX-10 | Figma | UI Prototype for a Mobile Station (Connectivity and Convenience)
+  EX-11 | Figma | UI Prototype for a GSM Service
+  EX-12 | Figma | Dashboard Prototype for Cellular System Performance Criteria
+  EX-13 | Figma | Wireframe for a Mobile App with Localization Features
+  EX-14 | Figma | Wireframe for a Mobile App with Security Measures
+  EX-15 | Figma | Wireframe Addressing Ad Hoc Wireless Network Challenges
+  EX-16 | Python | Free-Space Path Loss and Received Power
+  EX-17 | Python | Frequency (Co-channel) Reuse: Cluster Size, Capacity and S/I
+  EX-18 | Python | Call Blocking Probability Using the Erlang B Formula
+  EX-19 | Python | Handoff Simulation with Hysteresis
+  EX-20 | Python | Code Division Multiple Access (CDMA): Spreading and Despreading
+  EX-21 | Python | Effect of the OFDMA Downlink Scheduler on User Throughput and Fairness
+  EX-22 | OMNeT++ | Mobility and Handover in a Multi-Cell 5G/LTE Network
+  EX-23 | Wireshark | Cellular Protocol Analysis with Wireshark (GSM, GTP, S1AP, NGAP)
+  EX-24 | OMNeT++ | Mobile IP and Mobility Signalling
+  EX-25 | OMNeT++ | Ad Hoc Routing: Proactive (DSDV) versus Reactive (AODV)
+  EX-26 | OMNeT++ + Wireshark | Capturing Simulation Traffic in Wireshark
+  EX-27 | OMNeT++ + Python | Mini Project: Performance Evaluation of a Cellular Network
+
+
+
+==============================================================================
+PART A - FIGMA DESIGN EXPERIMENTS (EX-01 to EX-15)
+==============================================================================
+
+==============================================================================
+EX-01 | Figma | Interactive Diagram of a Basic Cellular System
+==============================================================================
+
+Search tags: EX-01, Experiment 1, Figma, Basic Cellular System, Cellular_System, hexagon cluster, MS BTS BSC MSC HLR VLR PSTN
+
+Matches: Figure 1.1 of the lab manual
+
+PROMPT (COPY EVERYTHING INSIDE THE BOX INTO FIGMA MAKE / FIGMA AI)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "Cellular_System", size 1650 x 960, background #FFFFFF.
+
+GLOBAL STYLE
+- Font: Inter for every text. Main text colour #263238.
+- Palette: Blue #1E88E5, Green #43A047, Orange #FB8C00, Purple #8E24AA, Grey #90A4AE, Red #E53935.
+- All coordinates are the top-left corner (x, y) inside the frame, in px. Text positions are text centres.
+- Do not add anything that is not listed: no extra icons, shadows, gradients, logos or footers.
+
+1. TITLE
+- Text "Basic Cellular System - Interactive Diagram (Figma frame: Cellular_System)", Inter Semi Bold 22, colour #263238, centred horizontally, centre y = 52.
+
+2. SEVEN-CELL HEXAGON CLUSTER (Polygon tool, 6 sides, pointy-top orientation: a vertex at top and bottom)
+- Each hexagon: width 213, height 246, stroke #455A64 2 px, no shadow. Cells touch edge to edge.
+- Hexagon centres and fills:
+  Cell 1 centre (360, 495) fill #C5E3FB
+  Cell 2 centre (573, 495) fill #D0E9D1
+  Cell 3 centre (467, 310) fill #FFE3BE
+  Cell 4 centre (254, 310) fill #E5C7EA
+  Cell 5 centre (147, 495) fill #FFD4D8
+  Cell 6 centre (254, 680) fill #BDEEF3
+  Cell 7 centre (467, 680) fill #FFF9CC
+- Label each cell "Cell 1" ... "Cell 7", Inter Semi Bold 14, #263238, placed 47 px right of and 67 px above the hexagon centre.
+
+3. BTS TOWER ICON (make it a component named "BTS")
+- An "A"-frame tower: two straight legs 3 px #263238 meeting at the top, a short horizontal cross-bar at 60 % of the height; overall 36 w x 62 h.
+- A red circle on top: 14 px diameter, fill #E53935, stroke #263238 1.5 px.
+- Place one BTS instance in the middle of every cell: the red circle centre is 14 px above the hexagon centre, legs go down from there.
+
+4. MOBILE STATION (component "MS")
+- Phone: rounded rectangle 33 w x 56 h, radius 6, fill #263238; inner screen 23 x 36, radius 2, fill #B3E5FC.
+- Place it in Cell 3 at x = 495, y = 290.
+- Label "MS", Inter Semi Bold 14, #263238, centre (519, 378).
+- Radio link Um: a small orange (#FB8C00) wavy line, 2 px, between the Cell 3 tower top (467, 296) and the phone left edge (495, 296).
+- Label "Um", Inter Semi Bold 13, #FB8C00, centre (451, 243).
+
+5. NETWORK BLOCKS (each is a component; rounded rectangle radius 10, stroke 2 px, text Inter Semi Bold 15 #263238, centred, line height 24)
+- BSC: x 795, y 285, w 225, h 135, fill #E8F5E9, stroke #43A047. Text (3 lines): "BSC" / "Base Station" / "Controller".
+- MSC: x 1080, y 285, w 225, h 135, fill #FFF3E0, stroke #FB8C00. Text: "MSC" / "Mobile Switching" / "Centre".
+- PSTN: x 1380, y 285, w 210, h 135, fill #ECEFF1, stroke #90A4AE. Text: "PSTN" / "Fixed network".
+- HLR / VLR: x 1080, y 615, w 225, h 135, fill #F3E5F5, stroke #8E24AA. Text: "HLR / VLR" / "Subscriber DBs".
+
+6. LINKS
+- Abis (radio side, dashed): a dashed line 2.5 px #263238, dash 10 gap 6, from the Cell 2 tower (603, 492) to the BSC left edge (793, 362). Label "Abis", Inter Semi Bold 14, #43A047, centre (690, 383).
+- A interface (solid): double-headed arrow 2.5 px #263238 from (1027, 352) to (1073, 352). Label "A", Inter Semi Bold 14, #FB8C00, centre (1050, 315).
+- MSC to PSTN: double-headed arrow 2.5 px #263238 from (1312, 352) to (1373, 352).
+- MSC to HLR/VLR: vertical double-headed arrow 2.5 px #263238 from (1192, 428) to (1192, 607).
+
+7. LEGEND (bottom left)
+- Three squares 30 x 30 with text Inter Regular 14 #263238, text left edge at x 98:
+  square at (45, 780) fill #1E88E5, text "Radio layer" (centre y 795)
+  square at (45, 828) fill #43A047, text "Access layer" (centre y 843)
+  square at (45, 876) fill #FB8C00, text "Core layer" (centre y 891)
+
+8. INFO CARD (component "Info Card" with two variants: Hidden and Visible)
+- Visible variant: x 705, y 787, w 900, h 128, radius 12, fill #FFFDE7, stroke #FDD835 2.5 px DASHED (dash 10 gap 6).
+  Title line: "Info card (variant: Visible) - shown when a block is clicked", Inter Semi Bold 14, #263238, centred, centre y 821.
+  Body line: "MSC: switching, call set-up, mobility management and the gateway to the PSTN", Inter Regular 13, #37474F, centred, centre y 875.
+- Hidden variant: same size, opacity 0 %.
+- Make the body text a text property so one card can show each block:
+  Mobile Station (MS): Handset plus SIM; initiates and receives calls over the air interface
+  BTS: Radio transceiver that serves one cell
+  BSC: Controls several BTSs; radio channel allocation and handoff control
+  MSC: Switching, call set-up, mobility management, interface to PSTN
+  HLR / VLR: Permanent and visited-area subscriber databases
+  PSTN: Fixed telephone network for external calls
+- In the frame the card instance is left on the Visible variant showing the MSC text exactly as above.
+
+9. PROTOTYPE
+- On click on MS, any BTS, BSC, MSC, HLR / VLR and PSTN: "Change to" the Info Card Visible variant with that block's text.
+- On click on the Info Card: "Change to" Hidden.
+- Animation: Instant. Starting frame: Cellular_System.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 7 hexagons with labels Cell 1–7, a tower in each, a phone in Cell 3.
+- Four boxes on the right, dashed Abis line, A label, yellow dashed info card at the bottom.
+- Press Present and click every block – the card must appear and disappear.
+
+
+
+==============================================================================
+EX-02 | Figma | Interactive Diagram of the Evolution from 1G to 5G
+==============================================================================
+
+Search tags: EX-02, Experiment 2, Figma, Evolution 1G to 5G, Evolution_1G_5G, timeline, generation cards
+
+Matches: Figure 2.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "Evolution_1G_5G", size 1650 x 780, background #FFFFFF.
+
+GLOBAL STYLE
+- Font: Inter for every text. Main text colour #263238, label colour #78909C.
+- Coordinates are top-left (x, y) inside the frame; text positions are centres unless "left edge" is given.
+- Do not add anything that is not listed.
+
+1. TITLE: "Evolution of Mobile Generations (1G - 5G)", Inter Semi Bold 24, #263238, centred, centre y 68.
+
+2. TIMELINE
+- A horizontal line 5 px, colour #263238, from x 88 to x 1562 at y 240. The line stops 6 px before each node circle and restarts 6 px after it (white gap around each node).
+- Five node circles, diameter 62, centre y 240, centre x = 172, 493, 814, 1135, 1456.
+  Fills: node 1 #90A4AE, node 2 #1E88E5, node 3 #43A047, node 4 #FB8C00, node 5 #8E24AA.
+  Inside each: the number 1, 2, 3, 4, 5 in Inter Semi Bold 16, white.
+
+3. GENERATION CARD component (variants "Collapsed" and "Expanded"; properties generation, year, technology, access, data rate, key feature)
+- Expanded variant: 285 w x 435 h, radius 14, fill #FFFFFF, stroke 3 px in the generation colour.
+  Header band inside the card: inset 4 px from left, top and right, height 84, fill = generation colour, square bottom corners.
+  Header text: "<gen>  (<year>)" with TWO spaces before the bracket, Inter Semi Bold 18, white, centred in the band.
+  Body (text left edge = card x + 18):
+    "Technology"  Inter Regular 13 #78909C at y 433 (centre)
+    <technology>  Inter Semi Bold 14 #263238 at y 470
+    "Access"      Regular 13 #78909C at y 519
+    <access>      Semi Bold 14 #263238 at y 554
+    "Peak rate"   Regular 13 #78909C at y 603
+    <rate>        Semi Bold 14 #263238 at y 637
+    "Key feature" Regular 13 #78909C at y 686
+    <feature>     Semi Bold 14 #263238 at y 721
+- Collapsed variant: only the card outline + header band, height 92.
+
+4. FIVE CARD INSTANCES (Expanded), y = 300, x = 30, 351, 672, 993, 1314:
+  Card 1 colour #90A4AE: "1G  (1980s)", AMPS (analog), FDMA, ~2.4 kbps, Analog voice only
+  Card 2 colour #1E88E5: "2G  (1990s)", GSM / GPRS / EDGE, TDMA / FDMA, up to 384 kbps, Digital voice, SMS
+  Card 3 colour #43A047: "3G  (2000s)", UMTS / HSPA, WCDMA, 2 - 42 Mbps, Mobile internet, video call
+  Card 4 colour #FB8C00: "4G  (2010s)", LTE / LTE-A, OFDMA / SC-FDMA, 100 Mbps - 1 Gbps, All-IP, HD streaming
+  Card 5 colour #8E24AA: "5G  (2020s)", New Radio (NR), OFDMA + massive MIMO, up to 20 Gbps, Low latency, IoT, slicing
+
+5. PROTOTYPE
+- On click on a card: Change to Expanded (and back to Collapsed on a second click).
+- While hovering a node circle: Change to a hover variant that has a 4 px white ring + 4 px outer ring in the same colour.
+- Transition: Smart Animate, 300 ms, Ease out.
+- Duplicate the frame five times as "Gen_1" ... "Gen_5" (only that generation expanded). Add small "Previous" and "Next" text buttons (Inter Semi Bold 14 #1E88E5) at the bottom corners of the duplicates only, linked with Navigate to. The main frame "Evolution_1G_5G" stays exactly as described above.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Five coloured cards, all expanded, with the exact texts above; numbered timeline nodes above them.
+
+
+
+==============================================================================
+EX-03 | Figma | Flowchart of the Network Switching Subsystem (NSS)
+==============================================================================
+
+Search tags: EX-03, Experiment 3, Figma, NSS flowchart, NSS_Flowchart, MO call, MT call, MSC VLR HLR AuC EIR GMSC
+
+Matches: Figure 3.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "NSS_Flowchart", size 1650 x 1260, background #FFFFFF.
+
+GLOBAL STYLE
+- Font: Inter. Main text #263238. Blue #1E88E5 = MO path, Orange #FB8C00 = MT path, Red #E53935 = reject.
+- Coordinates are top-left (x, y); text is centred in its shape. Nothing extra.
+- Shapes: pill = rounded rectangle radius 32; process = rectangle radius 10, fill #F5F5F5, stroke 2.5 px in the path colour; decision = diamond, fill #FFF8E1, stroke #263238 2 px.
+- Arrows: 2 px in the path colour, filled triangular arrow head, vertical, from the bottom centre of one shape to the top centre of the next.
+
+1. TITLE: "Network Switching Subsystem - Call Flow (Mobile-originated and Mobile-terminated)", Inter Semi Bold 22, centred, centre y 66.
+
+2. COLUMN HEADINGS (Inter Semi Bold 17, centre y 135)
+- "MOBILE-ORIGINATED (MO) CALL" colour #1E88E5, centre x 405.
+- "MOBILE-TERMINATED (MT) CALL" colour #FB8C00, centre x 1245.
+
+3. MO PATH (column centre x 405)
+- Pill x 240, y 178, w 330, h 64, fill #1E88E5, text "Start: user dials number" Inter Semi Bold 17 white.
+- Process x 225, y 306, w 360, h 78: "MS sends call request" / "BSS forwards to MSC" (Inter Regular 14, 2 lines).
+- Process x 225, y 441, w 360, h 78: "MSC asks VLR for" / "subscriber data".
+- Decision centre (405, 615), w 390, h 114: "Registered &" / "service allowed?" (Regular 13).
+  - From its right point (600, 615) a red #E53935 2 px arrow to x 716; label "No" Inter Semi Bold 13 #E53935 at centre (660, 585).
+  - Reject box x 720, y 577, w 240, h 76, radius 10, fill #FFEBEE, stroke #E53935 2.5 px, text "Call rejected" Regular 14.
+- Process x 225, y 711, w 360, h 78: "Authenticate (HLR/AuC)" / "Cipher + IMEI check (EIR)".
+- Decision centre (405, 885), w 390, h 114: "Called party in" / "PSTN or mobile?".
+- Process x 225, y 981, w 360, h 78: "Route via GMSC" / "(PSTN or HLR query)".
+- Pill x 240, y 1123, w 330, h 64, fill #1E88E5, text "Call connected" Semi Bold 17 white.
+- Blue arrows join every consecutive MO shape.
+
+4. MT PATH (column centre x 1245)
+- Pill x 1080, y 178, w 330, h 64, fill #FB8C00, text "PSTN call to mobile number" Semi Bold 17 white.
+- Process boxes x 1065, w 360, h 78, stroke #FB8C00:
+  y 306: "GMSC receives call" / "Sends SRI to HLR"
+  y 441: "HLR asks serving VLR/MSC" / "for roaming number (MSRN)"
+  y 576: "GMSC routes call" / "to serving MSC"
+  y 711: "MSC pages the MS" / "via BSC/BTS"
+- Decision centre (1245, 885), w 390, h 114: "MS responds?".
+  - From its right point a short red arrow from x 1442 to x 1478 at y 885; label "No: busy /" / "voicemail" Inter Semi Bold 13 #E53935, centre (1530, 847).
+- Process x 1065, y 981, w 360, h 78: "Channel assigned," / "call set up".
+- Pill x 1080, y 1123, w 330, h 64, fill #FB8C00, text "Call connected" Semi Bold 17 white.
+- Orange arrows join every consecutive MT shape.
+
+5. PROTOTYPE (optional, does not change the frame): On click on each process box, Open overlay with a one-line note about the NSS element (MSC, VLR, HLR, AuC, EIR, GMSC roles).
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Two columns, blue MO and orange MT, two yellow diamonds in MO and one in MT, a red "Call rejected" box beside the first MO diamond.
+
+
+
+==============================================================================
+EX-04 | Figma | Flowchart of GPRS Operation
+==============================================================================
+
+Search tags: EX-04, Experiment 4, Figma, GPRS flow, GPRS_Flow, attach, PDP context, SGSN GGSN, sequence diagram
+
+Matches: Figure 4.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "GPRS_Flow", size 1650 x 1140, background #FFFFFF.
+
+GLOBAL STYLE
+- Font: Inter. Main text #263238. Coordinates are top-left (x, y); text centres where stated. Nothing extra.
+
+1. TITLE: "GPRS Operation - Attach, PDP Context Activation, Data Transfer and Detach", Inter Semi Bold 21, centred, centre y 50.
+
+2. LANE HEADERS (sequence-diagram style). Each: rounded rectangle w 180, h 75, y 105, radius 10, fill #E3F2FD, stroke #1E88E5 2 px, text Inter Semi Bold 17 #263238 centred.
+  MS centre x 120 | BSS centre x 405 | SGSN centre x 720 | GGSN centre x 1050 | HLR centre x 1320 | Internet centre x 1545
+
+3. LIFELINES: dashed vertical lines 2 px #90A4AE (dash 8 gap 6) from y 180 to y 1035 under each header centre.
+
+4. MESSAGES. Each arrow is 3 px with a filled arrow head; its label is Inter Semi Bold 13 in the same colour, centred above the arrow, 26 px higher. Arrows start/end exactly at the lifelines (arrow head touches the target lifeline).
+  1  y 270  MS -> SGSN    #1E88E5  "1. GPRS Attach Request"
+  2  y 345  SGSN -> HLR   #8E24AA  "2. Authentication / location update"
+  3  y 420  SGSN -> MS    #1E88E5  "3. Attach Accept"
+  4  y 495  MS -> SGSN    #1E88E5  "4. Activate PDP Context Request (APN)"
+  5  y 570  SGSN -> GGSN  #00897B  "5. Create PDP Context Req (GTP)"
+  6  y 645  GGSN -> SGSN  #00897B  "6. Create PDP Context Resp (IP addr)"
+  7  y 720  SGSN -> MS    #1E88E5  "7. Activate PDP Context Accept"
+  8  y 810  MS -> GGSN    #FB8C00  "8. User data via BSS-SGSN-GGSN (GTP tunnel)"
+  9  y 885  GGSN -> Internet #FB8C00 "9. IP packets to/from internet"
+  10 y 975  MS -> SGSN    #E53935  "10. Deactivate PDP / Detach"
+  (Arrows pass over the BSS lifeline; they do not stop at it.)
+
+5. PROTOTYPE (optional): make each message a component; On click on a lane header, Open overlay with its function:
+  SGSN – Mobility management, authentication, packet routing to the MS
+  GGSN – Gateway to external packet networks; IP address assignment
+  BSS (PCU) – Radio resource allocation for packet channels
+  GTP – Tunnelling protocol between SGSN and GGSN
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Six blue-outlined lane headers, grey dashed lifelines, 10 numbered coloured arrows.
+
+
+
+==============================================================================
+EX-05 | Figma | Visual Representation of Mobile Network Protocol Stacks
+==============================================================================
+
+Search tags: EX-05, Experiment 5, Figma, protocol stacks, Protocol_Stacks, GSM GPRS LTE layers
+
+Matches: Figure 5.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "Protocol_Stacks", size 1650 x 1020, background #FFFFFF.
+
+GLOBAL STYLE: Font Inter. Main text #263238. Coordinates top-left (x, y). Nothing extra (no arrows, no legend inside this frame).
+
+1. TITLE: "Mobile Network Protocol Stacks (key layers)", Inter Semi Bold 24, centred, centre y 62.
+
+2. COLUMN TITLES (Inter Semi Bold 19, centre y 164)
+- "GSM (Um interface)" #1E88E5 centre x 285
+- "GPRS (user plane)" #43A047 centre x 810
+- "LTE (user plane)" #FB8C00 centre x 1335
+
+3. LAYER component ("Layer", variants Control Plane / User Plane): rectangle w 446, h 92, radius 6, no stroke, text Inter Semi Bold 16 white centred.
+- Rows start at y 221 and step 114 (y = 221, 335, 449, 563, 677, 791).
+- GSM column x 62, fill #1E88E5 (Control Plane variant), 5 blocks top to bottom:
+  "CM  (CC, SMS, SS)" | "MM  (mobility mgmt)" | "RR  (radio resource)" | "LAPDm  (link layer)" | "Physical (TDMA, GMSK)"
+  (two spaces after CM, MM, RR and LAPDm)
+- GPRS column x 587, fill #43A047 (User Plane variant), 6 blocks:
+  "IP applications" | "IP" | "SNDCP" | "LLC" | "RLC / MAC" | "GSM RF (physical)"
+- LTE column x 1112, fill #FB8C00 (User Plane variant), 6 blocks:
+  "IP applications" | "IP" | "PDCP" | "RLC" | "MAC" | "PHY (OFDMA / SC-FDMA)"
+
+4. FOOTER: "Core-side tunnelling:  GSM: SCCP/MTP (A interface)  |  GPRS: BSSGP, GTP-U, UDP  |  LTE: GTP-U, UDP/IP (S1-U)", Inter Regular 15, #37474F, centred, centre y 952.
+
+5. PROTOTYPE
+- Each Layer has a hover variant that shows a dark tooltip (fill #263238, white Inter Regular 12, radius 6) under the block with a one-line description, e.g. "LAPDm – data link protocol on the GSM air interface", "SNDCP – compresses and segments IP packets for GPRS", "PDCP – header compression and ciphering in LTE".
+- Interaction: While hovering -> Change to hover variant.
+- On a SECOND frame "Protocol_Stacks_Legend" (not on the main frame) add the dashed MS-network peer arrows and a colour legend (physical, link, network, application) as asked in the manual.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Blue column of 5 blocks, green and orange columns of 6 blocks, footer line at the bottom.
+
+
+
+==============================================================================
+EX-06 | Figma | Visual Representation of Multiple Access Techniques
+==============================================================================
+
+Search tags: EX-06, Experiment 6, Figma, multiple access, Multiple_Access, FDMA TDMA CDMA OFDMA SDMA
+
+Matches: Figure 6.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "Multiple_Access", size 1800 x 690, background #FFFFFF.
+
+GLOBAL STYLE
+- Font: Inter. Main text #263238. Coordinates top-left (x, y). Nothing extra.
+- User colours (Material 500 at 85 %): U1 blue #409AE8, U2 green #5FAE62, U3 orange #FB9D26, U4 purple #9F45B6.
+
+1. TITLE: "Multiple Access Techniques", Inter Semi Bold 24, centred, centre y 62.
+
+2. FIVE PANELS, titles Inter Semi Bold 19 at centre y 158, title centre x = 195 (FDMA), 547 (TDMA), 900 (CDMA), 1252 (OFDMA), 1605 (SDMA).
+- For FDMA, TDMA, CDMA, OFDMA draw an L-shaped axis 2 px #263238: vertical line at x = 45 / 398 / 750 / 1103 from y 225 to y 570, horizontal line from that x to x + 300 at y 570.
+  Axis labels: "Freq" rotated 90° (Inter Regular 13) at centre (x - 28, 390); "Time" Regular 13 centred under the axis at y 607.
+
+3. FDMA (horizontal frequency bands, white Inter Semi Bold 13 text centred):
+  x 60, w 270, h 78: y 225 U4 purple "User 4"; y 309 U3 orange "User 3"; y 393 U2 green "User 2"; y 477 U1 blue "User 1".
+
+4. TDMA (vertical time slots, h 330 from y 225):
+  x 413 w 65 blue "U1"; x 480 w 65 green "U2"; x 548 w 65 orange "U3"; x 615 w 65 purple "U4". Text white Semi Bold 13 at y 390.
+
+5. CDMA (overlapping translucent layers, each w 270, h 300, x 765, opacity 30 %, stroke 1 px of its colour):
+  purple #8E24AA at y 201, orange #FB8C00 at y 219, green #43A047 at y 237, blue #1E88E5 at y 255.
+  Labels Inter Semi Bold 13 centred at x 900: "Code 4" #8E24AA y 288; "Code 3" #FB8C00 y 357; "Code 2" #43A047 y 426; "Code 1" #1E88E5 y 495.
+
+6. OFDMA (resource grid): 6 columns x 5 rows starting at (1117, 227); each block 43 w x 64 h with a 2 px white gap. Colours row by row (P purple, G green, B blue, O orange):
+  Row 1: P P P P P G
+  Row 2: B G B O B O
+  Row 3: P G G G P B
+  Row 4: P O G G P P
+  Row 5: G G O P B B
+
+7. SDMA (beams, no axis):
+  Antenna: A-frame tower 3 px #263238 from (1605, 447) down to y 540 (legs to x 1580 and x 1630, cross-bar at y 508); red circle diameter 22 fill #E53935 stroke #263238 at (1605, 447).
+  Three dashed arrows 2.5 px (dash 8 gap 5) from the red circle: to (1490, 342) blue #1E88E5; to (1605, 298) green #43A047; to (1721, 342) orange #FB8C00.
+  Phones (rounded rect 30 x 48, radius 6, fill #263238, screen #B3E5FC): U1 at (1455, 276); U2 at (1590, 231); U3 at (1725, 276).
+  Labels Inter Semi Bold 13: "U1" #1E88E5 at (1470, 252); "U2" #43A047 at (1605, 207); "U3" #FB8C00 at (1740, 252).
+
+8. COMPARISON TABLE + INTERACTION (put these on a SECOND frame "Multiple_Access_Table", 1800 x 520, so the main frame stays identical to the figure):
+  Header: Technique | Resource divided | Example system | Main advantage | Main limitation
+  FDMA | Frequency | AMPS | Simple | Poor spectrum efficiency
+  TDMA | Time slots | GSM | Digital, flexible | Needs time synchronisation
+  CDMA | Codes | IS-95, UMTS | Soft handoff, high capacity | Near-far problem
+  OFDMA | Time-frequency blocks | LTE, 5G NR | Flexible, robust to fading | Sensitive to frequency offset
+  SDMA | Space (beams) | MIMO, beamforming | Reuses spectrum | Complex antennas
+  Prototype: On click on a panel title in Multiple_Access -> Navigate to Multiple_Access_Table with that row highlighted (fill #E3F2FD).
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- FDMA horizontal bands, TDMA vertical bars, CDMA stacked translucent layers, OFDMA coloured grid, SDMA tower with three dashed beams.
+
+
+
+==============================================================================
+EX-07 | Figma | Simulation of a Handoff Scenario
+==============================================================================
+
+Search tags: EX-07, Experiment 7, Figma, handoff simulation, H1_Start H2_Weak H3_Handoff H4_Complete, BS-A BS-B, smart animate
+
+Matches: Figure 7.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with a page "Handoff". On it make ONE overview frame named "Handoff_Frames", size 1800 x 690, background #FFFFFF, containing four child frames H1_Start, H2_Weak, H3_Handoff, H4_Complete.
+
+GLOBAL STYLE: Font Inter. Main text #263238, secondary #546E7A. Coordinates top-left (x, y) inside the overview frame. Nothing extra.
+
+1. TITLE: "Handoff Simulation Prototype - Frames H1 to H4", Inter Semi Bold 24, centred, centre y 62.
+
+2. FOUR CHILD FRAMES (cards): each w 413, h 480, y 135, radius 12, fill #FAFAFA, stroke #B0BEC5 2 px.
+  H1_Start x 30 | H2_Weak x 472 | H3_Handoff x 915 | H4_Complete x 1357
+  Inside each card (positions relative to the card's left edge X):
+  - Card title Inter Semi Bold 17 centred at y 170: "H1_Start", "H2_Weak", "H3_Handoff", "H4_Complete".
+  - Subtitle Inter Regular 14 #546E7A centred at y 213:
+    H1 "MS near BS-A" | H2 "Cell edge: threshold crossed" | H3 "Handoff request via MSC" | H4 "MS served by BS-B"
+  - Two BTS towers (A-frame, legs 3 px #263238, 36 w x 62 h, red top circle 14 px #E53935 with #263238 stroke): BS-A top circle centre (X + 112, 345); BS-B top circle centre (X + 300, 345).
+  - Labels Inter Semi Bold 14: "BS-A" at (X + 112, 472), "BS-B" at (X + 300, 472).
+  - MS phone component (rounded rect 30 x 50, radius 6, fill #263238, screen #B3E5FC 22 x 34): top-left at
+    H1 (X + 131, 300) [just right of BS-A] | H2 (X + 182, 300) | H3 (X + 206, 300) | H4 (X + 255, 300) [just left of BS-B]
+  - RSS values Inter Semi Bold 14: BS-A value #1E88E5 centred at (X + 112, 546); BS-B value #43A047 centred at (X + 300, 546).
+    H1 "-70 dBm" / "-100 dBm" | H2 "-95 dBm" / "-88 dBm" | H3 "-98 dBm" / "-80 dBm" | H4 "-105 dBm" / "-72 dBm"
+  - Status pill: x X + 77, y 569, w 257, h 38, radius 19, text Inter Semi Bold 14 white centred:
+    H1 fill #43A047 "Stay on BS-A" | H2 fill #FB8C00 "Prepare handoff" | H3 fill #E53935 "Handoff in progress" | H4 fill #1E88E5 "Handoff complete"
+
+3. PROTOTYPE (uses the same four frames; also duplicate each card as a standalone 413 x 480 frame for Present mode)
+- H1_Start -> H2_Weak -> H3_Handoff -> H4_Complete: After delay 1.5 s, Navigate to, Smart Animate 600 ms ease-in-out (the MS layer has the same name in every frame so it slides).
+- On drag on the MS in H1_Start -> Navigate to H2_Weak (manual control).
+- Add a "Restart" pill (w 120, h 32, fill #263238, white Inter Semi Bold 13) in the top-right of the standalone H4_Complete frame only: On click -> Navigate to H1_Start.
+- Starting point: standalone H1_Start.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Four grey cards, phone moving from BS-A to BS-B, coloured status pills green → orange → red → blue. In Present mode it auto-plays.
+
+
+
+==============================================================================
+EX-08 | Figma | Infographic on the Public Land Mobile Network (PLMN)
+==============================================================================
+
+Search tags: EX-08, Experiment 8, Figma, PLMN infographic, PLMN_Infographic, MCC MNC, HPLMN VPLMN, roaming
+
+Matches: Figure 8.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "PLMN_Infographic", size 1650 x 990, background #FFFFFF.
+
+GLOBAL STYLE: Font Inter. Main text #263238. Coordinates top-left (x, y); text centred in its box. Nothing extra. Box radius 10, stroke 3 px.
+
+1. HEADER BAND: rectangle x 0, y 0, w 1650, h 136, fill #1E88E5.
+- "PUBLIC LAND MOBILE NETWORK (PLMN)", Inter Semi Bold 22, white, centred, centre y 45.
+- "A network run by an operator to give mobile services to the public", Inter Regular 14, white, centred, centre y 99.
+
+2. SECTION TITLES (Inter Semi Bold 18):
+- "1. PLMN structure" centre (420, 202)
+- "2. PLMN identity = MCC + MNC" centre (1230, 201)
+- "3. Home PLMN and Visited PLMN (roaming)" centre (420, 583)
+- "4. Services offered" centre (1230, 585)
+
+3. PLMN STRUCTURE (y 270, h 120, fill #FFFFFF, text Inter Semi Bold 13, two lines):
+- x 45 w 150 stroke #90A4AE "Mobile" / "Station"
+- x 255 w 165 stroke #43A047 "Radio Access" / "Network"
+- x 480 w 150 stroke #FB8C00 "Core" / "Network"
+- x 660 w 150 stroke #8E24AA "PSTN /" / "Internet"
+- Double-headed arrows 2.5 px #263238 at y 330 between the boxes: 202->248, 427->473, 637->653.
+
+4. PLMN IDENTITY (y 270, h 135, text Inter Semi Bold 13):
+- x 900 w 240 fill #E3F2FD stroke #1E88E5: "MCC" / "3 digits" / "(e.g. 404 India)"
+- "+" Inter Semi Bold 24 at centre (1185, 337)
+- x 1230 w 210 fill #FFF3E0 stroke #FB8C00: "MNC" / "2-3 digits" / "(operator)"
+- "=" Inter Semi Bold 24 at centre (1485, 337)
+- x 1515 w 120 fill #E8F5E9 stroke #43A047: "PLMN" / "ID"
+
+5. HOME vs VISITED (y 645, h 195, text Inter Semi Bold 13, three lines):
+- x 45 w 330 fill #E8F5E9 stroke #43A047: "HOME PLMN" / "(subscriber registered)" / "HLR, billing"
+- x 480 w 330 fill #FFF3E0 stroke #FB8C00: "VISITED PLMN" / "(while roaming)" / "VLR, local RAN"
+- Double-headed arrow 2.5 px #263238 from (382, 742) to (472, 742); label "roaming" / "agreement" Inter Regular 11 centred at (427, 696).
+
+6. SERVICES (tiles y 674, h 107, w 182, radius 10, no stroke, text Inter Semi Bold 14 white):
+- x 869 fill #1E88E5 "Voice" | x 1064 fill #43A047 "SMS" | x 1259 fill #FB8C00 "Mobile data" | x 1454 fill #8E24AA "Roaming"
+
+7. EXPORT: Export the frame as PNG (2x) and PDF.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Blue header, four numbered sections, MCC + MNC = PLMN ID row, green/orange roaming boxes, four coloured service tiles.
+
+
+
+==============================================================================
+EX-09 | Figma | Infographic Comparing Mobile Communication and Mobile Computing
+==============================================================================
+
+Search tags: EX-09, Experiment 9, Figma, mobile communication vs mobile computing, comparison infographic
+
+Matches: Figure 9.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "MobileComm_vs_MobileComputing", size 1650 x 990, background #FFFFFF.
+
+GLOBAL STYLE: Font Inter. Main text #263238. Coordinates top-left (x, y); text centred unless stated. Nothing extra.
+
+1. TITLE: "Mobile Communication vs Mobile Computing", Inter Semi Bold 26, centred, centre y 58.
+
+2. TOP COLUMNS
+- Left box x 44, y 149, w 602, h 182, radius 10, fill #1E88E5, two centred lines Inter Semi Bold 16 white (line height 22): "MOBILE COMMUNICATION" / "Exchange of voice / data over wireless channels".
+- Right box x 1004, y 149, w 602, h 182, radius 10, fill #43A047: "MOBILE COMPUTING" / "Running applications and accessing data while moving".
+- Centre circle: diameter 186, centre (825, 240), fill #FFF3E0, stroke #FB8C00 3 px; text Inter Semi Bold 12, three lines: "Shared:" / "wireless link," / "mobility".
+- Connector lines 2 px #263238 at y 240: from x 649 to x 729 and from x 921 to x 1001.
+
+3. COMPARISON TABLE (auto-layout rows)
+- Header row: x 45, y 387, w 1560, h 63, radius 10, fill #CFD8DC, stroke #B0BEC5 2 px.
+  "Aspect" Inter Semi Bold 15 #263238 centred at x 195; "Mobile Communication" Inter Semi Bold 15 #1E88E5 centred at x 600; "Mobile Computing" Inter Semi Bold 15 #43A047 centred at x 1200.
+- Five rows: x 45, w 1560, h 90, first row y 480, step 93 (y 480, 573, 666, 759, 852), stroke #E0E0E0 1.5 px, radius 2, fills alternate #FAFAFA (rows 1, 3, 5) and #FFFFFF (rows 2, 4).
+  Column 1 Inter Semi Bold 14 left edge x 75; columns 2 and 3 Inter Regular 14 centred at x 600 and x 1200:
+  Focus | Transmission of voice and data | Processing and access of information on the move
+  Main issues | Spectrum, handoff, interference | Energy, security, disconnection, data consistency
+  Technologies | GSM, LTE, 5G, Wi-Fi | Mobile OS, middleware, Mobile IP, cloud
+  Examples | Voice call, SMS | Maps, mobile banking, cloud apps
+  Devices | Phones, base stations | Smartphones, tablets, wearables
+
+4. EXPORT the frame as PNG (2x) and PDF.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Blue box left, green box right, orange-ringed "Shared" circle in the middle, grey header row and five table rows.
+
+
+
+==============================================================================
+EX-10 | Figma | UI Prototype for a Mobile Station (Connectivity and Convenience)
+==============================================================================
+
+Search tags: EX-10, Experiment 10, Figma, mobile station UI, Home Network Quick Settings Data Usage Call, toggle component
+
+Matches: Figure 10.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE presentation frame named "Mobile_Station_UI", size 1650 x 990, background #FFFFFF, showing FIVE phone screens side by side.
+
+GLOBAL STYLE
+- Font: Inter. Main text #263238, secondary #546E7A. Primary blue #1E88E5. Card fill #E3F2FD with stroke #B0BEC5 2 px, radius 10.
+- Coordinates are top-left (x, y) inside the 1650 x 990 frame. Nothing extra (no status-bar clock, no icons other than those listed).
+- PHONE SHELL (same for all five): rounded rectangle w 305, h 635, y 212, radius 32, fill #FFFFFF, stroke #263238 4 px. Shell x = 22, 347, 672, 997, 1322. Notch: pill 100 x 12, fill #263238, centred, top y 225.
+- APP BAR inside each phone: x = shell x + 11, y 252, w 283, h 74, fill #1E88E5, title Inter Semi Bold 14 white centred.
+- Content left edge L = shell x + 26; content width 254.
+- TOGGLE component (variants On / Off): pill 58 x 28. On = fill #1E88E5, white knob 22 px on the right. Off = fill #BDBDBD, white knob on the left. Right edge of toggle at shell x + 279.
+- LIST ROW: label Inter Regular 14 at left edge L; divider line 1 px #CFD8DC under the row, from L to L + 254, 31 px below the label centre.
+- BUTTON: x = shell x + 25, w 255, h 60, radius 12, fill #1E88E5, label Inter Semi Bold 14 white centred.
+- STATUS ROW (screens 1 and 2): four signal bars #263238 width 9 (heights 8, 16, 24, 32, gap 6, bottom y 378, first bar x = shell x + 26); "4G" Inter Regular 12 at centre (shell x + 152, 366); battery outline 42 x 18, radius 4, fill #C8E6C9, stroke #263238 2 px, at (shell x + 237, 357).
+- CAPTION under each phone: Inter Semi Bold 13 #263238 centred on the phone, centre y 904.
+
+TITLE: "Mobile Station UI Prototype - connectivity and convenience", Inter Semi Bold 24, centred, centre y 40.
+
+SCREEN 1 "Home" (shell x 22)
+- Status row.
+- 2 x 2 tiles (w 121, h 77, card style, label Inter Regular 13 centred): (48, 403) "Calls"; (177, 403) "Data"; (48, 491) "Wi-Fi"; (177, 491) "Messages".
+- Card (48, 596, w 253, h 87): "Signal: Excellent" Inter Semi Bold 14 left at x 62, centre y 624; "Connected to 4G network" Inter Regular 12 #546E7A, centre y 658.
+- Button y 707 "Quick settings".
+- Caption "Shortcut tiles".
+
+SCREEN 2 "Network" (shell x 347)
+- Status row.
+- Rows (label centre y): "Mobile data" 433 toggle On | "Wi-Fi" 496 On | "Bluetooth" 559 Off | "Airplane mode" 622 Off | "Select network manually" 685 with a chevron "›" #78909C at the right edge instead of a toggle.
+- Text "Auto-select best network" Inter Regular 12 #546E7A centred at y 741.
+- Caption "Auto network select".
+
+SCREEN 3 "Quick Settings" (shell x 672)
+- Rows: "Auto-connect" 378 On | "Hotspot" 441 Off | "Data saver" 504 On | "Do not disturb" 568 Off.
+- Button y 613 "Done".
+- Caption "Hotspot / data saver".
+
+SCREEN 4 "Data Usage" (shell x 997)
+- "This week (GB)" Inter Regular 12 #546E7A centred at y 372.
+- Bar chart: baseline 1.5 px #263238 from x 1024 to x 1278 at y 528; seven bars fill #1E88E5, width 23, left edges x 1038, 1070, 1102, 1135, 1167, 1199, 1232; heights 37, 62, 24, 74, 48, 87, 37 (bars sit on the baseline).
+- Card (1023, 548, w 255, h 88): "4.2 GB of 10 GB" Semi Bold 14, "Monthly limit alert at 80%" Regular 12 #546E7A.
+- Button y 660 "Set limit".
+- Caption "Alert near limit".
+
+SCREEN 5 "Call" (shell x 1322)
+- Input field (1349, 358, w 254, h 56), radius 6, fill white, stroke #90A4AE 2 px, placeholder "Enter number" Inter Regular 13 #78909C at left padding 14.
+- Dial pad: 12 circles, diameter 37, fill #E3F2FD, stroke #B0BEC5 1.5 px, NO digits; centres x 1407, 1476, 1544 and y 458, 507, 557, 606.
+- Button (1349, 645) "Call".
+- "Wi-Fi calling available" Inter Regular 12 #546E7A centred at y 736.
+- Caption "Wi-Fi calling fallback".
+
+PROTOTYPE
+- Also create each screen as its own 390 x 844 frame named Home, Network, Quick Settings, Data Usage, Call (same content scaled to fit).
+- Home: tile Data -> Data Usage; tile Wi-Fi -> Network; tile Calls -> Call; "Quick settings" -> Quick Settings. "Done" -> Home. Every app bar title: On click -> Back.
+- Each Toggle: On click -> Change to the other variant (Instant).
+- Starting point: Home. Test in Present mode.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Five phones with blue app bars: Home tiles, Network toggles, Quick Settings toggles + Done, Data Usage bar chart, Call dial pad. Captions under each phone.
+
+
+
+==============================================================================
+EX-11 | Figma | UI Prototype for a GSM Service
+==============================================================================
+
+Search tags: EX-11, Experiment 11, Figma, GSM service UI, GSM Dashboard, Voice and SMS, Call Settings, USSD, Roaming
+
+Matches: Figure 11.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE presentation frame named "GSM_Service_UI", size 1650 x 990, background #FFFFFF, showing FIVE phone screens side by side.
+
+GLOBAL STYLE
+- Font: Inter. Main text #263238, secondary #546E7A. Primary blue #1E88E5. Card fill #E3F2FD, stroke #B0BEC5 2 px, radius 10.
+- Coordinates top-left (x, y) inside the frame. Nothing extra.
+- PHONE SHELL: w 305, h 635, y 212, radius 32, fill white, stroke #263238 4 px; shell x = 22, 347, 672, 997, 1322; notch pill 100 x 12 #263238 centred at y 225.
+- APP BAR: x = shell x + 11, y 252, w 283, h 74, fill #1E88E5, title Inter Semi Bold 14 white centred.
+- Content left edge L = shell x + 26.
+- TOGGLE (On = #1E88E5 knob right, Off = #BDBDBD knob left), 58 x 28, right edge at shell x + 279.
+- LIST ROW: Inter Regular 14 at L; divider 1 px #CFD8DC from L to L + 254, 31 px under the label centre. Chevron "›" #78909C at the right edge for navigation rows.
+- BUTTON: x = shell x + 25, w 255, h 60, radius 12, fill #1E88E5, label Inter Semi Bold 14 white.
+- CARD title Inter Semi Bold 14 at L + 14; card sub-text Inter Regular 12 #546E7A.
+- CAPTION under each phone: Inter Semi Bold 13 centred, centre y 904.
+
+TITLE: "GSM Service UI Prototype", Inter Semi Bold 24, centred, centre y 40.
+
+SCREEN 1 "GSM Dashboard" (x 22)
+- Status row: four signal bars #263238 (heights 8, 16, 24, 32, width 9, bottom y 378, from x 48); "GSM" Inter Regular 12 centred at (174, 366); battery 42 x 18 fill #C8E6C9 stroke #263238 at (259, 357).
+- Card (48, 408, w 253, h 88): "Operator: GSM-Net" / "SIM active".
+- Card (48, 513, w 253, h 88): "Balance: Rs 120" / "Validity: 28 days".
+- Button y 624 "Recharge".
+- Caption "Supplementary: SIM info".
+
+SCREEN 2 "Voice and SMS" (x 347)
+- Navigation rows with chevrons: "Recent calls" (centre y 378), "Messages" (438), "Contacts" (499).
+- Button y 542 "Compose SMS".
+- Caption "Voice, SMS".
+
+SCREEN 3 "Call Settings" (x 672)
+- Rows: "Call forwarding" 377 Off | "Call waiting" 440 On | "Call barring" 503 Off | "Caller ID" 567 On.
+- Caption "Supplementary services".
+
+SCREEN 4 "USSD" (x 997)
+- Input (1023, 358, w 254, h 56), radius 6, stroke #90A4AE 2 px, text "*123#" Inter Regular 13 #78909C.
+- Button y 432 "Send".
+- Card (1023, 505, w 254, h 88): "Response" / "Balance Rs 120".
+- "USSD session" Inter Regular 12 #546E7A centred at y 628.
+- Caption "Signalling-based menu".
+
+SCREEN 5 "Roaming" (x 1322)
+- Row "Roaming" 377 with toggle On.
+- Card (1349, 417, w 254, h 88): "Visited network" / "Operator: VPLMN-1".
+- Navigation row "Roaming charges" 545 with chevron.
+- Button y 589 "Activate pack".
+- Caption "Visited PLMN".
+
+PROTOTYPE
+- Create each screen also as a 390 x 844 frame (Dashboard, Voice and SMS, Call Settings, USSD, Roaming).
+- Add a bottom navigation component (5 text tabs: Home, Voice, Settings, USSD, Roaming; Inter Semi Bold 11; active tab #1E88E5, others #78909C) to these 390 x 844 frames only, each tab Navigate to its screen.
+- Toggles: On click -> Change to other variant. "Send" -> shows the Response card (Change to variant Visible).
+- Starting point: Dashboard. Test in Present mode.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Five phones: Dashboard cards + Recharge, Voice/SMS list + Compose SMS, four supplementary toggles, USSD input/Send/Response, Roaming toggle + Activate pack.
+
+
+
+==============================================================================
+EX-12 | Figma | Dashboard Prototype for Cellular System Performance Criteria
+==============================================================================
+
+Search tags: EX-12, Experiment 12, Figma, performance dashboard, KPI cards, call blocking, dropped call rate, handoff success, throughput, SINR
+
+Matches: Figure 12.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE frame named "Performance_Dashboard", size 1650 x 1020, background #FFFFFF.
+
+GLOBAL STYLE: Font Inter. Main text #263238, secondary #546E7A. Coordinates top-left (x, y). Nothing extra (no icons, no avatar, no logo).
+
+1. LEFT SIDEBAR: rectangle x 0, y 0, w 240, h 1020, fill #263238.
+- "Cellular KPIs" Inter Semi Bold 15 white, centre (120, 60).
+- Nav buttons x 30, w 180, h 66, radius 8, label Inter Regular 14 white centred:
+  y 114 "Overview" fill #1E88E5 (active) | y 204 "Coverage" fill #37474F | y 294 "Capacity" fill #37474F | y 384 "Quality" fill #37474F
+
+2. TOP FILTER BAR: x 270, y 15, w 1350, h 75, radius 12, fill #ECEFF1.
+- Left text at x 300, centre y 52, Inter Semi Bold 14: "Cell: All  |  Date: Last 24 h" (the "|" is a 2 px vertical bar #263238, 16 px tall).
+- Right-aligned at x 1590: "Performance Dashboard" Inter Semi Bold 15.
+
+3. KPI CARD component (5 instances): w 255, h 165, y 120, x = 270, 543, 816, 1089, 1362; radius 10, fill white, stroke #CFD8DC 2 px; a 3 px accent on the left edge, bottom 12 px only, in the status colour.
+  Label Inter Regular 12 #546E7A left x+30, centre y 157; Value Inter Semi Bold 22 #263238 left x+30, centre y 210; Target Inter Regular 11 left x+30, centre y 260 in status colour.
+  Card 1: "Call blocking" | "1.8 %" | "target < 2 %" green #43A047
+  Card 2: "Dropped call rate" | "0.9 %" | "target < 1 %" green
+  Card 3: "Handoff success" | "98.4 %" | "target > 98 %" green
+  Card 4: "Avg throughput" | "24 Mbps" | "target > 20" green
+  Card 5: "Median SINR" | "14 dB" | "target > 10 dB" amber #FB8C00 (accent also amber)
+  Bind the green / amber colours to Figma variables "status/ok" = #43A047 and "status/check" = #FB8C00.
+
+4. LINE CHART "Traffic (Erlangs) over 24 h - sample data" (title Inter Regular 14 centred at (627, 370)).
+- Plot area: y-axis line at x 313 from y 388 to y 612; x-axis line at y 612 from x 313 to x 941 (2 px #263238).
+- Y ticks 0, 2, 4, 6, 8, 10, 12 (value 0 at y 602, value 12 at y 413; labels Inter Regular 11 right of tick at x 298); light horizontal grid lines #E0E0E0 1 px at each tick.
+- X ticks 0, 5, 10, 15, 20 (hour 0 at x 342, hour 23 at x 912; labels Regular 11 at y 633); light vertical grid lines at those ticks.
+- Data (hour: Erlangs) 0:6.0 1:6.0 2:6.0 3:6.0 4:6.1 5:6.3 6:6.9 7:7.9 8:9.2 9:10.5 10:11.0 11:10.5 12:9.2 13:7.9 14:6.9 15:6.5 16:6.8 17:7.9 18:9.9 19:12.0 20:13.0 21:12.0 22:10.0 23:7.8
+- Line 3 px #1E88E5, smooth; area under the line filled #1E88E5 at 15 % opacity down to 0.
+
+5. BAR CHART "Cell throughput (Mbps) - sample data" (title Inter Regular 14 centred at (1320, 370)).
+- Y axis at x 1040 from y 388 to y 612, x axis at y 612 from x 1040 to x 1600; y ticks 0, 5, 10, 15, 20, 25, 30 (0 at y 612, 30 at y 406), labels Regular 11.
+- Five bars, width 85, centres x 1107, 1213, 1320, 1426, 1532, labels A B C D E under them (Regular 11, y 633):
+  A 28 #1E88E5 | B 22 #1E88E5 | C 31 #1E88E5 | D 18 #FB8C00 | E 25 #1E88E5
+
+6. CELL STATUS TABLE: x 270, y 712, w 1350, h 293, radius 12, fill white, stroke #CFD8DC 2 px.
+- Header Inter Semi Bold 13 at centre y 757: "Cell" (left x 318), "Users" (centre x 630), "Blocking" (900), "Drops" (1170), "Status" (1440).
+- Rows Inter Regular 13 at centre y 816, 864, 912, 960 (Cell column left x 313; Status column left x 1447):
+  Cell A | 142 | 1.2 % | 0.6 % | OK
+  Cell B | 118 | 1.9 % | 0.9 % | OK
+  Cell C | 167 | 2.6 % | 1.4 % | Check
+  Cell D | 95  | 0.8 % | 0.4 % | OK
+
+7. PROTOTYPE
+- Click on each KPI card -> Navigate to a detail frame "KPI_Detail_<name>" (1650 x 1020, same sidebar, a large version of the card + a 24 h line chart). Back arrow returns.
+- Each bar has a hover variant with a dark tooltip (fill #263238, white Inter 12, radius 6) showing e.g. "Cell C: 31 Mbps". While hovering -> Change to.
+- Sidebar buttons Navigate to empty frames Coverage / Capacity / Quality with the same layout.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Dark sidebar with blue "Overview", five KPI cards (last one amber), Erlang line chart with two peaks, A–E bars with D orange, four-row cell table.
+
+
+
+==============================================================================
+EX-13 | Figma | Wireframe for a Mobile App with Localization Features
+==============================================================================
+
+Search tags: EX-13, Experiment 13, Figma, localization wireframe, Permission Map Nearby Geofence Settings, GPS Cell-ID Wi-Fi positioning, geofencing
+
+Matches: Figure 13.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE presentation frame named "Localization_Wireframe", size 1650 x 990, background #FFFFFF, showing FIVE greyscale phone wireframes side by side.
+
+GLOBAL STYLE (low-fidelity greyscale; no colour at all)
+- Font: Inter. Main text #263238, secondary #546E7A.
+- Coordinates top-left (x, y) inside the frame. Nothing extra.
+- PHONE SHELL: w 305, h 635, y 212, radius 32, fill white, stroke #263238 4 px; shell x = 22, 347, 672, 997, 1322; notch pill 100 x 12 #263238 centred at y 225.
+- HEADER BAR: x = shell x + 11, y 252, w 283, h 74, fill #BDBDBD, title Inter Semi Bold 14 #263238 centred.
+- Content left edge L = shell x + 26.
+- GREY BUTTON: x = shell x + 25, w 255, h 60, radius 12, fill #9E9E9E, label Inter Semi Bold 14 #263238.
+- GREY TOGGLE 58 x 28: On = fill #9E9E9E, white knob right; Off = fill #BDBDBD (lighter), white knob left; right edge at shell x + 279.
+- LIST ROW: Inter Regular 14 at L, divider 1 px #CFD8DC from L to L + 254, 31 px under label centre; chevron "›" #78909C at the right edge for navigation rows.
+- INPUT: w 254, h 56, radius 6, white, stroke #90A4AE 2 px, placeholder Inter Regular 13 #78909C.
+- MAP PLACEHOLDER: w 255, h 173, fill #CFD8DC, stroke #78909C 2 px, two white 4 px "roads" crossing it (one nearly vertical from 30 % top to 45 % bottom, one sloping from the left edge at 33 % height to the right edge at 63 % height).
+- CAPTION under each phone: Inter Semi Bold 13 #263238 centred, centre y 904.
+- FOOTER: "Low-fidelity greyscale wireframe", Inter Regular 13 #90A4AE, centred at y 958.
+
+TITLE: "Wireframe - Localization Features", Inter Semi Bold 24, centred, centre y 42.
+
+SCREEN 1 "Permission" (x 22)
+- Circle diameter 140, centre (174, 429), fill #E0E0E0, stroke #9E9E9E 3 px, text "Pin" Inter Semi Bold 16 #9E9E9E.
+- "Allow location access?" Inter Regular 12 #546E7A centred at y 544.
+- Grey buttons: y 576 "While using app"; y 656 "Only this time".
+- "Precise / approximate" Inter Regular 12 #546E7A centred at y 747.
+- Caption "Permission request".
+
+SCREEN 2 "Map" (x 347)
+- Map placeholder at (372, 352).
+- Accuracy circle diameter 56, fill #9E9E9E at 35 % opacity, centre (499, 438); position dot diameter 24, fill #263238, same centre.
+- Card (372, 541, w 255, h 89), radius 10, fill #E0E0E0, stroke #B0BEC5 2 px: "You are here" Inter Semi Bold 14 at y 572; "Accuracy: 12 m (GPS)" Regular 12 #546E7A at y 604.
+- Grey button y 653 "Locate me".
+- Caption "GPS position".
+
+SCREEN 3 "Nearby" (x 672)
+- Input (698, 358) placeholder "Search nearby".
+- Navigation rows with chevron: "Cafe  - 120 m" (centre y 450), "Bus stop  - 240 m" (509), "Pharmacy  - 410 m" (569), "ATM  - 520 m" (631). (two spaces before the dash)
+- Caption "Wi-Fi positioning".
+
+SCREEN 4 "Geofence" (x 997)
+- Map placeholder at (1023, 352); position dot 24 px #263238 + 56 px translucent circle at centre (1150, 438); geofence = dashed circle diameter 100, stroke #263238 2 px (dash 6 gap 4), same centre.
+- Rows with toggles On: "Alert on entry" (565), "Alert on exit" (630).
+- Grey button y 676 "Save fence".
+- Caption "Geofencing".
+
+SCREEN 5 "Settings" (x 1322)
+- Rows: "GPS" 378 On | "Wi-Fi positioning" 440 On | "Cell-ID (fallback)" 504 On | "Share location" 568 Off | "Privacy" 630 with chevron.
+- Caption "Source selection".
+
+ANNOTATIONS + PROTOTYPE
+- On a separate frame "Localization_Notes" add sticky notes: GPS – Map – Best accuracy outdoors; Cell-ID – Settings (fallback) – Coarse, works indoors; Wi-Fi positioning – Nearby – Good indoors in urban areas; Geofencing – Geofence – Triggers events on entry and exit.
+- Make each screen also a 390 x 844 frame. Link: "While using app" / "Only this time" -> Map; "Locate me" -> Nearby; a Nearby row -> Geofence; "Save fence" -> Settings; "Privacy" -> Permission. Toggles change On/Off on click.
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- All grey, no colour; Pin circle, two maps (second with dashed geofence ring), Nearby list with distances, Settings toggles with "Share location" off.
+
+
+
+==============================================================================
+EX-14 | Figma | Wireframe for a Mobile App with Security Measures
+==============================================================================
+
+Search tags: EX-14, Experiment 14, Figma, security wireframe, Login OTP Biometric Security Centre Permissions, two-factor, remote wipe, VPN
+
+Matches: Figure 14.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE presentation frame named "Security_Wireframe", size 1650 x 990, background #FFFFFF, showing FIVE greyscale phone wireframes side by side.
+
+GLOBAL STYLE (low-fidelity greyscale; no colour at all)
+- Font: Inter. Main text #263238, secondary #546E7A.
+- Coordinates top-left (x, y) inside the frame. Nothing extra.
+- PHONE SHELL: w 305, h 635, y 212, radius 32, fill white, stroke #263238 4 px; shell x = 22, 347, 672, 997, 1322; notch pill 100 x 12 #263238 centred at y 225.
+- HEADER BAR: x = shell x + 11, y 252, w 283, h 74, fill #BDBDBD, title Inter Semi Bold 14 #263238 centred.
+- Content left edge L = shell x + 26.
+- GREY BUTTON: x = shell x + 25, w 255, h 60, radius 12, fill #9E9E9E, label Inter Semi Bold 14 #263238.
+- GREY TOGGLE 58 x 28: On = #9E9E9E knob right; Off = #BDBDBD knob left; right edge at shell x + 279.
+- LIST ROW: Inter Regular 14 at L, divider 1 px #CFD8DC, 31 px under the label centre.
+- INPUT: w 253, h 56, radius 6, white, stroke #90A4AE 2 px, placeholder Inter Regular 13 #78909C.
+- CARD: w 254, h 88, radius 10, fill #E0E0E0, stroke #B0BEC5 2 px; title Inter Semi Bold 14, sub Regular 12 #546E7A.
+- CAPTION: Inter Semi Bold 13 centred, centre y 904. FOOTER: "Low-fidelity greyscale wireframe", Inter Regular 13 #90A4AE, centred at y 958.
+
+TITLE: "Wireframe - Security Measures", Inter Semi Bold 24, centred, centre y 40.
+
+SCREEN 1 "Login" (x 22)
+- Input (48, 358) "Username"; Input (48, 430) "Password" (add a small show/hide eye text toggle only in the prototype variant).
+- Grey button y 504 "Login".
+- "Forgot password?" Inter Regular 12 #546E7A centred at y 594.
+- Caption "Password".
+
+SCREEN 2 "OTP" (x 347)
+- "Enter 6-digit OTP" Inter Regular 12 #546E7A centred at y 371.
+- Six boxes 35 x 50, radius 4, white, stroke #90A4AE 2 px, y 411, x = 376, 417, 458, 500, 541, 582.
+- Grey button y 487 "Verify".
+- "Resend in 30 s" Inter Regular 12 #546E7A centred at y 579.
+- Caption "Two-factor (OTP)".
+
+SCREEN 3 "Biometric" (x 672)
+- Circle diameter 140, centre (824, 428), fill #E0E0E0, stroke #9E9E9E 3 px, text "Finger" Inter Semi Bold 16 #9E9E9E.
+- "Touch the sensor" Inter Regular 12 #546E7A centred at y 544.
+- Row "Use PIN instead" (centre y 594) with chevron.
+- Caption "Biometric / PIN".
+
+SCREEN 4 "Security Centre" (x 997)
+- Card (1023, 353): "Security score: 86" / "Good".
+- Rows: "App lock" 481 On | "VPN" 545 On | "Encrypted backup" 608 On | "Remote wipe" 671 Off.
+- Caption "Encryption, VPN".
+
+SCREEN 5 "Permissions" (x 1322)
+- Rows: "Camera" 378 Off | "Location" 441 On | "Microphone" 503 Off | "Contacts" 568 Off.
+- Grey button y 613 "Review all".
+- Caption "Privacy control".
+
+ANNOTATIONS + PROTOTYPE
+- Separate frame "Security_Notes" with sticky notes: Password + OTP – Unauthorised access; Biometric / PIN – Lost or stolen device; Encryption, VPN – Eavesdropping on the wireless link; Permission manager – Privacy leakage; Remote wipe – Data loss after theft.
+- 390 x 844 copies of each screen. Flow: "Login" -> OTP; "Verify" -> Biometric; tap the Finger circle or "Use PIN instead" -> Security Centre; Security Centre header -> Permissions. Toggles switch On/Off. Optional extra frame "Alerts" (list: "New login from unknown device", "VPN disconnected").
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Login fields, six OTP boxes, Finger circle, Security score card with four toggles (Remote wipe off), permission toggles (only Location on).
+
+
+
+==============================================================================
+EX-15 | Figma | Wireframe Addressing Ad Hoc Wireless Network Challenges
+==============================================================================
+
+Search tags: EX-15, Experiment 15, Figma, ad hoc wireframe, mesh messaging, Discover Topology Chat Link Quality Settings, multi-hop, store-and-forward
+
+Matches: Figure 15.1 of the lab manual
+
+PROMPT
+~~~~~~
+
+------------------------------------------------------------------------------
+Create a Figma Design file with ONE presentation frame named "AdHoc_Wireframe", size 1650 x 990, background #FFFFFF, showing FIVE greyscale phone wireframes side by side.
+
+GLOBAL STYLE (low-fidelity greyscale; no colour at all)
+- Font: Inter. Main text #263238, secondary #546E7A.
+- Coordinates top-left (x, y) inside the frame. Nothing extra.
+- PHONE SHELL: w 305, h 635, y 212, radius 32, fill white, stroke #263238 4 px; shell x = 22, 347, 672, 997, 1322; notch pill 100 x 12 #263238 centred at y 225.
+- HEADER BAR: x = shell x + 11, y 252, w 283, h 74, fill #BDBDBD, title Inter Semi Bold 14 #263238 centred.
+- Content left edge L = shell x + 26.
+- GREY BUTTON: x = shell x + 25, w 255, h 60, radius 12, fill #9E9E9E, label Inter Semi Bold 14 #263238.
+- GREY TOGGLE 58 x 28 (On = #9E9E9E knob right), right edge at shell x + 279.
+- LIST ROW: Inter Regular 14 at L, divider 1 px #CFD8DC, chevron "›" #78909C at the right edge for navigation rows.
+- CARD: w 254, h 88, radius 10, fill #E0E0E0, stroke #B0BEC5 2 px; title Inter Semi Bold 14, sub Regular 12 #546E7A.
+- CAPTION: Inter Semi Bold 13 centred, centre y 904. FOOTER: "Low-fidelity greyscale wireframe", Inter Regular 13 #90A4AE, centred at y 958.
+
+TITLE: "Wireframe - Ad Hoc Wireless Network Challenges", Inter Semi Bold 24, centred, centre y 40.
+
+SCREEN 1 "Discover" (x 22)
+- Grey button y 360 "Scan for peers".
+- Navigation rows: "Node-2   (1 hop)" (centre y 457), "Node-3   (2 hops)" (517), "Node-4   (3 hops)" (578). (three spaces before the bracket)
+- Grey button y 622 "Create mesh".
+- Caption "Dynamic network".
+
+SCREEN 2 "Topology" (x 347)
+- Node circles diameter 40, fill white, stroke #263238 2 px, label Inter Regular 11 centred:
+  "You" centre (499, 394) fill #9E9E9E | "1" (417, 449) | "2" (582, 436) | "3" (458, 518) | "4" (554, 525)
+- Edges 2 px #78909C: You–1, You–2, 1–3, 3–4, 4–2 (a pentagon).
+- "Hop count shown per node" Inter Regular 12 #546E7A centred at y 584.
+- Grey button y 618 "Refresh routes".
+- Caption "Dynamic topology".
+
+SCREEN 3 "Chat" (x 672)
+- Bubble right: (759, 361, w 192, h 46), radius 10, fill #9E9E9E, text "Need help at gate 2" Inter Regular 12 #263238; under it "Sent" Inter Regular 10 #546E7A centred at (855, 423).
+- Bubble left: (698, 450, w 180, h 46), radius 10, fill #E0E0E0, text "Relayed by Node-3".
+- Bubble right: (797, 538, w 154, h 46), fill #9E9E9E, text "Reached Node-4"; under it "Delivered" Regular 10 #546E7A at (874, 599).
+- Input (698, 622, w 254, h 56), radius 6, stroke #90A4AE 2 px, placeholder "Type message" Inter Regular 13 #78909C.
+- Caption "Store-and-forward".
+
+SCREEN 4 "Link Quality" (x 997)
+- Card (1023, 353): "Signal: Weak" / "Packet loss 12%".
+- Card (1023, 457): "Relay battery" / "Node-3: 34%".
+- Bar chart: baseline 1.5 px #263238 from x 1024 to x 1278 at y 693; seven bars fill #9E9E9E, width 24, left edges x 1038, 1070, 1102, 1135, 1167, 1199, 1232; heights 87, 73, 49, 37, 62, 25, 73.
+- Caption "Unreliable links, energy".
+
+SCREEN 5 "Settings" (x 1322)
+- Rows: "End-to-end encryption" 377 toggle On | "Power saving" 440 toggle On | "Trusted peers" 503 chevron | "Channel / interference" 564 chevron.
+- Caption "Security".
+
+ANNOTATIONS + PROTOTYPE
+- Separate frame "AdHoc_Notes" with sticky notes: Dynamic topology – Live topology graph and route refresh; Limited battery – Battery indicator, power saving; Unreliable links – Link quality, retry and relay status; Hidden terminal and interference – Channel and signal indicators; Security – Peer trust list, end-to-end encryption.
+- 390 x 844 copies of each screen. Flow: "Scan for peers" -> Topology; "Refresh routes" -> Chat; Chat header -> Link Quality; Link Quality header -> Settings; "Trusted peers" -> Discover. Chat bubbles: After delay 1 s the status changes Sent -> Relayed -> Delivered (Smart Animate).
+------------------------------------------------------------------------------
+
+AFTER IT IS GENERATED – QUICK CHECK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Discover list with hop counts, pentagon topology with grey "You" node, three chat bubbles with Sent/Delivered labels, two Link Quality cards + grey bars, two Settings toggles.
+
+
+
+==============================================================================
+PART B - PYTHON PROGRAMMING EXPERIMENTS (EX-16 to EX-21)
+==============================================================================
+
+==============================================================================
+EX-16 | Python | Free-Space Path Loss and Received Power
+==============================================================================
+
+Search tags: EX-16, Experiment 16, Python, FSPL, free-space path loss, received power, Friis, 900 MHz, 1800 MHz
+
+File name: exp16_fspl.py
+Needs: Python 3.9+, NumPy, Matplotlib (pip install numpy matplotlib)
+
+CODE (NO COMMENTS)
+~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+import numpy as np
+import matplotlib.pyplot as plt
+
+def fspl_db(d_km, f_mhz):
+    return 20*np.log10(d_km) + 20*np.log10(f_mhz) + 32.44
+
+Pt_dbm, Gt_db, Gr_db = 43.0, 15.0, 0.0
+distances = [0.1, 0.5, 1, 2, 5, 10]
+
+for f in (900, 1800):
+    print(f"\nFrequency = {f} MHz")
+    print(f"{'d (km)':>8}{'FSPL (dB)':>12}{'Pr (dBm)':>11}{'Pr (W)':>14}")
+    for d in distances:
+        L = fspl_db(d, f)
+        Pr = Pt_dbm + Gt_db + Gr_db - L
+        Pr_w = 10**(Pr/10) / 1000
+        print(f"{d:8.1f}{L:12.2f}{Pr:11.2f}{Pr_w:14.3e}")
+
+d = np.logspace(-1, 1, 200)
+colors = {900: '#1E88E5', 1800: '#FB8C00'}
+fig, ax = plt.subplots(1, 2, figsize=(10, 3.8), dpi=150)
+for f in (900, 1800):
+    L = fspl_db(d, f)
+    ax[0].semilogx(d, L, color=colors[f], lw=2, label=f"{f} MHz")
+    ax[1].semilogx(d, Pt_dbm + Gt_db + Gr_db - L, color=colors[f], lw=2, label=f"{f} MHz")
+ax[0].set_title("Free-space path loss vs distance")
+ax[0].set_ylabel("FSPL (dB)")
+ax[1].set_title("Received power vs distance (Pt = 43 dBm, Gt = 15 dB)")
+ax[1].set_ylabel("Pr (dBm)")
+for a in ax:
+    a.set_xlabel("Distance (km)")
+    a.grid(True, alpha=0.3)
+    a.legend()
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig("exp16_fspl.png")
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+python exp16_fspl.py
+------------------------------------------------------------------------------
+
+CONSOLE OUTPUT (VERIFIED – IDENTICAL TO THE LAB MANUAL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+
+Frequency = 900 MHz
+  d (km)   FSPL (dB)   Pr (dBm)        Pr (W)
+     0.1       71.52     -13.52     4.441e-05
+     0.5       85.50     -27.50     1.777e-06
+     1.0       91.52     -33.52     4.441e-07
+     2.0       97.55     -39.55     1.110e-07
+     5.0      105.50     -47.50     1.777e-08
+    10.0      111.52     -53.52     4.441e-09
+
+Frequency = 1800 MHz
+  d (km)   FSPL (dB)   Pr (dBm)        Pr (W)
+     0.1       77.55     -19.55     1.110e-05
+     0.5       91.52     -33.52     4.441e-07
+     1.0       97.55     -39.55     1.110e-07
+     2.0      103.57     -45.57     2.776e-08
+     5.0      111.52     -53.52     4.441e-09
+    10.0      117.55     -59.55     1.110e-09
+------------------------------------------------------------------------------
+
+GRAPH(S) SAVED IN THE SAME FOLDER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- exp16_fspl.png (Figure 16.1)
+
+RESULT
+~~~~~~
+
+The path loss grows by about 6 dB each time the distance is doubled and by about 6 dB when the frequency is doubled (900 MHz to 1800 MHz). Free-space path loss and received power were computed successfully.
+
+
+
+==============================================================================
+EX-17 | Python | Frequency (Co-channel) Reuse: Cluster Size, Capacity and S/I
+==============================================================================
+
+Search tags: EX-17, Experiment 17, Python, frequency reuse, co-channel reuse ratio, cluster size N, capacity, S/I, D/R
+
+File name: exp17_frequency_reuse.py
+Needs: Python 3.9+, NumPy, Matplotlib (pip install numpy matplotlib)
+
+CODE (NO COMMENTS)
+~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import RegularPolygon
+
+S = 420
+M = 10
+n = 4
+
+valid = sorted({i*i + i*j + j*j for i in range(0, 5) for j in range(0, 5)} - {0})[:8]
+
+print(f"{'N':>3}{'D/R':>8}{'ch/cell':>9}{'Capacity C':>12}{'S/I (dB)':>10}")
+si_db, ch = [], []
+for N in valid:
+    Q = math.sqrt(3*N)
+    k = S // N
+    C = M * k * N
+    si = (Q**n) / 6
+    si_db.append(10*math.log10(si))
+    ch.append(k)
+    print(f"{N:>3}{Q:8.3f}{k:9d}{C:12d}{10*math.log10(si):10.2f}")
+
+req = 18.0
+for N in valid:
+    if 10*math.log10((math.sqrt(3*N)**n)/6) >= req:
+        print(f"\nSmallest cluster size meeting S/I >= {req} dB : N = {N}")
+        break
+
+R = 1.0
+w = math.sqrt(3) * R
+fills = ['#BBDEFB', '#C8E6C9', '#FFE0B2', '#E1BEE7', '#FFCDD2', '#B2EBF2', '#FFF9C4']
+offsets = [(0, 0), (w, 0), (w/2, 1.5*R), (-w/2, 1.5*R), (-w, 0), (-w/2, -1.5*R), (w/2, -1.5*R)]
+shift = (2.5*w, 1.5*R)
+fig, ax = plt.subplots(figsize=(6.6, 4.4), dpi=150)
+for origin, alpha, edge in (((0, 0), 1.0, '#263238'), (shift, 0.45, '#263238')):
+    for idx, (dx, dy) in enumerate(offsets):
+        x, y = origin[0] + dx, origin[1] + dy
+        ax.add_patch(RegularPolygon((x, y), 6, radius=R, orientation=0, facecolor=fills[idx],
+                                    edgecolor=edge, lw=1.2, alpha=alpha))
+        ax.text(x, y, str(idx + 1), ha='center', va='center', fontsize=11, fontweight='bold', color='#263238')
+ax.annotate('', xy=shift, xytext=(0, 0), arrowprops=dict(arrowstyle='<|-|>', color='#E53935', lw=2, shrinkA=6, shrinkB=6))
+ax.text(shift[0]*0.5 + 0.05, shift[1]*0.5 - 0.45, 'D', color='#E53935', fontsize=12, fontweight='bold')
+ax.text(1.6*w, -3.3*R, 'Cluster of N = 7 cells; the co-channel cell (faded) is D = sqrt(3N) x R away',
+        ha='center', fontsize=8, color='#263238')
+ax.set_xlim(-1.75*w, 4.4*w)
+ax.set_ylim(-3.6*R, 3.6*R)
+ax.set_aspect('equal')
+ax.axis('off')
+plt.tight_layout()
+plt.savefig("exp17_cluster.png")
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 3.8), dpi=150)
+ax[0].plot(valid, si_db, 'o-', color='#1E88E5', lw=2, ms=6)
+ax[0].axhline(req, color='#E53935', ls='--', lw=1.5)
+ax[0].text(1.2, req + 0.6, '18 dB requirement', color='#E53935', fontsize=8)
+ax[0].set_title("S/I improves with cluster size")
+ax[0].set_xlabel("Cluster size N")
+ax[0].set_ylabel("S/I (dB)")
+ax[1].bar([str(v) for v in valid], ch, color='#43A047')
+ax[1].set_title("Channels per cell fall with N")
+ax[1].set_xlabel("Cluster size N")
+ax[1].set_ylabel("Channels per cell")
+for a in ax:
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig("exp17_si_channels.png")
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+python exp17_frequency_reuse.py
+------------------------------------------------------------------------------
+
+CONSOLE OUTPUT (VERIFIED – IDENTICAL TO THE LAB MANUAL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+  N     D/R  ch/cell  Capacity C  S/I (dB)
+  1   1.732      420        4200      1.76
+  3   3.000      140        4200     11.30
+  4   3.464      105        4200     13.80
+  7   4.583       60        4200     18.66
+  9   5.196       46        4140     20.85
+ 12   6.000       35        4200     23.34
+ 13   6.245       32        4160     24.04
+ 16   6.928       26        4160     25.84
+
+Smallest cluster size meeting S/I >= 18.0 dB : N = 7
+------------------------------------------------------------------------------
+
+GRAPH(S) SAVED IN THE SAME FOLDER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- exp17_cluster.png (Figure 17.1)
+- exp17_si_channels.png (Figure 17.2)
+
+RESULT
+~~~~~~
+
+A larger cluster size improves S/I but leaves fewer channels per cell, so capacity per cell falls. N = 7 is the smallest cluster that meets the 18 dB requirement.
+
+
+
+==============================================================================
+EX-18 | Python | Call Blocking Probability Using the Erlang B Formula
+==============================================================================
+
+Search tags: EX-18, Experiment 18, Python, Erlang B, blocking probability, grade of service, GoS, channels required, traffic
+
+File name: exp18_erlang_b.py
+Needs: Python 3.9+, NumPy, Matplotlib (pip install numpy matplotlib)
+
+CODE (NO COMMENTS)
+~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+import matplotlib.pyplot as plt
+
+def erlang_b(E, m):
+    B = 1.0
+    for k in range(1, m + 1):
+        B = (E * B) / (k + E * B)
+    return B
+
+loads = [2, 5, 10, 20]
+channels = [5, 10, 15, 20, 25, 30]
+
+print("Blocking probability (%)")
+print("E \\ m " + "".join(f"{m:>9}" for m in channels))
+for E in loads:
+    print(f"{E:>5} " + "".join(f"{100*erlang_b(E, m):9.3f}" for m in channels))
+
+E, target = 10, 0.02
+m = 1
+while erlang_b(E, m) > target:
+    m += 1
+print(f"\nFor E = {E} Erlangs and GoS = {target*100:.0f}% -> channels required = {m}")
+
+def channels_needed(E, gos):
+    k = 1
+    while erlang_b(E, k) > gos:
+        k += 1
+    return k
+
+colors = ['#1E88E5', '#43A047', '#FB8C00', '#8E24AA']
+ms = list(range(1, 41))
+fig, ax = plt.subplots(1, 2, figsize=(10, 3.8), dpi=150)
+for E_, c in zip(loads, colors):
+    ax[0].semilogy(ms, [erlang_b(E_, k) for k in ms], color=c, lw=2, label=f"E = {E_} Erl")
+ax[0].axhline(target, color='#E53935', ls='--', lw=1.5)
+ax[0].text(26, 0.026, 'GoS = 2 %', color='#E53935', fontsize=8)
+ax[0].set_ylim(1e-5, 1.2)
+ax[0].set_title("Erlang B blocking probability")
+ax[0].set_xlabel("Number of channels m")
+ax[0].set_ylabel("Blocking probability")
+ax[0].legend(fontsize=7)
+Es = list(range(1, 31))
+ax[1].plot(Es, [channels_needed(e, target) for e in Es], color='#1E88E5', lw=2)
+ax[1].plot([E], [m], 'o', color='#E53935', ms=7)
+ax[1].annotate(f"E = {E} → {m} channels", xy=(E, m), xytext=(13, 10.5), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color='black', lw=1))
+ax[1].set_title("Channel requirement vs traffic")
+ax[1].set_xlabel("Offered traffic E (Erlangs)")
+ax[1].set_ylabel("Channels needed for 2 % GoS")
+for a in ax:
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig("exp18_erlang_b.png")
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+python exp18_erlang_b.py
+------------------------------------------------------------------------------
+
+CONSOLE OUTPUT (VERIFIED – IDENTICAL TO THE LAB MANUAL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+Blocking probability (%)
+E \ m         5       10       15       20       25       30
+    2     3.670    0.004    0.000    0.000    0.000    0.000
+    5    28.487    1.838    0.016    0.000    0.000    0.000
+   10    56.395   21.458    3.650    0.187    0.003    0.000
+   20    76.436   53.796   33.000   15.889    5.022    0.846
+
+For E = 10 Erlangs and GoS = 2% -> channels required = 17
+------------------------------------------------------------------------------
+
+GRAPH(S) SAVED IN THE SAME FOLDER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- exp18_erlang_b.png (Figure 18.1)
+
+RESULT
+~~~~~~
+
+Blocking probability falls quickly as channels are added and rises with offered traffic. For 10 Erlangs at 2 % GoS, 17 channels are required.
+
+
+
+==============================================================================
+EX-19 | Python | Handoff Simulation with Hysteresis
+==============================================================================
+
+Search tags: EX-19, Experiment 19, Python, handoff, handover, hysteresis margin, ping-pong, RSS, shadowing
+
+File name: exp19_handoff_hysteresis.py
+Needs: Python 3.9+, NumPy, Matplotlib (pip install numpy matplotlib)
+
+CODE (NO COMMENTS)
+~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+D = 2000.0
+P0, n, sigma = -30.0, 3.5, 4.0
+x = np.arange(10, D, 5.0)
+
+def rss(d, shadow):
+    return P0 - 10*n*np.log10(d) + shadow
+
+r1 = rss(x, rng.normal(0, sigma, x.size))
+r2 = rss(D - x, rng.normal(0, sigma, x.size))
+
+def run(H):
+    serving, handoffs, log = 1, 0, []
+    for xi, a, b in zip(x, r1, r2):
+        if serving == 1 and b > a + H:
+            serving, handoffs = 2, handoffs + 1; log.append((float(xi), '1->2'))
+        elif serving == 2 and a > b + H:
+            serving, handoffs = 1, handoffs + 1; log.append((float(xi), '2->1'))
+    return handoffs, log
+
+print(f"{'H (dB)':>7}{'Handoffs':>10}{'Ping-pongs':>12}")
+hs, counts = (0, 2, 4, 6, 8, 10), []
+for H in hs:
+    h, log = run(H)
+    counts.append(h)
+    print(f"{H:7d}{h:10d}{max(h-1,0):12d}")
+
+h, log = run(6)
+print("\nHandoff events with H = 6 dB (position in metres):", log)
+
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.6), dpi=150)
+for a, H in zip(ax[:2], (0, 6)):
+    h, lg = run(H)
+    a.plot(x, r1, color='#1E88E5', lw=1, label='RSS BS1')
+    a.plot(x, r2, color='#43A047', lw=1, label='RSS BS2')
+    for pos, _ in lg:
+        a.axvline(pos, color='#E53935', lw=1, alpha=0.6)
+    a.set_xlim(800, 1200)
+    a.set_ylim(-157, -53)
+    a.set_title(f"H = {H} dB: {h} handoffs (red lines)", fontsize=10)
+    a.set_xlabel("Position (m)")
+    a.set_ylabel("RSS (dBm)")
+    a.legend(fontsize=7)
+ax[2].bar([str(v) for v in hs], counts, color='#FB8C00')
+ax[2].set_title("Handoffs vs hysteresis")
+ax[2].set_xlabel("Hysteresis H (dB)")
+ax[2].set_ylabel("Number of handoffs")
+for a in ax:
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig("exp19_handoff.png")
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+python exp19_handoff_hysteresis.py
+------------------------------------------------------------------------------
+
+CONSOLE OUTPUT (VERIFIED – IDENTICAL TO THE LAB MANUAL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ H (dB)  Handoffs  Ping-pongs
+      0        35          34
+      2        27          26
+      4        11          10
+      6         7           6
+      8         3           2
+     10         1           0
+
+Handoff events with H = 6 dB (position in metres): [(1010.0, '1->2'), (1015.0, '2->1'), (1045.0, '1->2'), (1060.0, '2->1'), (1070.0, '1->2'), (1095.0, '2->1'), (1105.0, '1->2')]
+------------------------------------------------------------------------------
+
+GRAPH(S) SAVED IN THE SAME FOLDER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- exp19_handoff.png (Figure 19.1)
+
+RESULT
+~~~~~~
+
+With no hysteresis the mobile makes 35 handoffs near the cell boundary (mostly ping-pong). Increasing the hysteresis to 10 dB removes the ping-pong effect, at the cost of a later handoff.
+
+
+
+==============================================================================
+EX-20 | Python | Code Division Multiple Access (CDMA): Spreading and Despreading
+==============================================================================
+
+Search tags: EX-20, Experiment 20, Python, CDMA, Walsh codes, Hadamard, spreading, despreading, correlator, BPSK
+
+File name: exp20_cdma.py
+Needs: Python 3.9+, NumPy, Matplotlib (pip install numpy matplotlib)
+
+CODE (NO COMMENTS)
+~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+import numpy as np
+import matplotlib.pyplot as plt
+
+W = np.array([[ 1,  1,  1,  1],
+              [ 1, -1,  1, -1],
+              [ 1,  1, -1, -1],
+              [ 1, -1, -1,  1]])
+
+bits = {1: [1, 0, 1, 1], 2: [0, 0, 1, 0], 3: [1, 1, 0, 1]}
+L = W.shape[1]
+nbits = 4
+
+def bpsk(b):
+    return 2*np.array(b) - 1
+
+tx = np.zeros(nbits*L)
+for u, b in bits.items():
+    spread = np.repeat(bpsk(b), L) * np.tile(W[u], nbits)
+    print(f"User {u} data   : {b}")
+    print(f"User {u} spread : {spread.astype(int)}")
+    tx += spread
+
+print("\nComposite transmitted signal:\n", tx.astype(int))
+
+print("\nDespreading at receiver:")
+corrs = {}
+for u, b in bits.items():
+    corr = (tx * np.tile(W[u], nbits)).reshape(nbits, L).sum(axis=1) / L
+    corrs[u] = corr
+    rec = (corr > 0).astype(int)
+    print(f"User {u} correlator: {corr} -> bits {rec.tolist()}  "
+          f"{'OK' if rec.tolist()==b else 'ERROR'}")
+
+chips = np.arange(nbits*L)
+rows = [(np.repeat(bpsk(bits[1]), L), 'User 1\ndata', '#1E88E5', [-1, 1]),
+        (np.tile(W[1], nbits), 'Walsh code\n(user 1)', '#43A047', [-1, 1]),
+        (np.repeat(bpsk(bits[1]), L) * np.tile(W[1], nbits), 'Spread signal\n(user 1)', '#FB8C00', [-1, 1]),
+        (tx, 'Composite\n(3 users)', '#8E24AA', [-3, -1, 1, 3])]
+fig, ax = plt.subplots(4, 1, figsize=(9, 6.4), dpi=150, sharex=True)
+for a, (sig, lab, c, ticks) in zip(ax, rows):
+    a.step(chips, sig, where='post', color=c, lw=2)
+    a.set_ylabel(lab, fontsize=9)
+    a.set_yticks(ticks)
+    lim = max(ticks) * 1.3 if max(ticks) == 1 else max(ticks) * 1.15
+    a.set_ylim(-lim, lim)
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+ax[-1].set_xlabel("Chip index")
+plt.tight_layout()
+plt.savefig("exp20_spreading.png")
+
+fig, ax = plt.subplots(1, 3, figsize=(9, 2.6), dpi=150)
+for a, u in zip(ax, bits):
+    c = corrs[u]
+    a.bar(np.arange(1, nbits + 1), c, color=['#43A047' if v > 0 else '#E53935' for v in c])
+    a.axhline(0, color='black', lw=0.8)
+    a.set_ylim(-1.5, 1.5)
+    a.set_yticks(np.arange(-1.5, 1.51, 0.5))
+    a.set_xticks(range(1, nbits + 1))
+    a.set_title(f"User {u} correlator output", fontsize=10)
+    a.set_xlabel("Bit index")
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig("exp20_correlator.png")
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+python exp20_cdma.py
+------------------------------------------------------------------------------
+
+CONSOLE OUTPUT (VERIFIED – IDENTICAL TO THE LAB MANUAL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+User 1 data   : [1, 0, 1, 1]
+User 1 spread : [ 1 -1  1 -1 -1  1 -1  1  1 -1  1 -1  1 -1  1 -1]
+User 2 data   : [0, 0, 1, 0]
+User 2 spread : [-1 -1  1  1 -1 -1  1  1  1  1 -1 -1 -1 -1  1  1]
+User 3 data   : [1, 1, 0, 1]
+User 3 spread : [ 1 -1 -1  1  1 -1 -1  1 -1  1  1 -1  1 -1 -1  1]
+
+Composite transmitted signal:
+ [ 1 -3  1  1 -1 -1 -1  3  1  1  1 -3  1 -3  1  1]
+
+Despreading at receiver:
+User 1 correlator: [ 1. -1.  1.  1.] -> bits [1, 0, 1, 1]  OK
+User 2 correlator: [-1. -1.  1. -1.] -> bits [0, 0, 1, 0]  OK
+User 3 correlator: [ 1.  1. -1.  1.] -> bits [1, 1, 0, 1]  OK
+------------------------------------------------------------------------------
+
+GRAPH(S) SAVED IN THE SAME FOLDER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- exp20_spreading.png (Figure 20.1)
+- exp20_correlator.png (Figure 20.2)
+
+RESULT
+~~~~~~
+
+Because the Walsh codes are orthogonal, all three users share the same channel simultaneously and each user's data was recovered without error by despreading.
+
+
+
+==============================================================================
+EX-21 | Python | Effect of the OFDMA Downlink Scheduler on User Throughput and Fairness
+==============================================================================
+
+Search tags: EX-21, Experiment 21, Python, OFDMA scheduler, Round Robin, Max C/I, Proportional Fair, Jain fairness index, throughput
+
+File name: exp21_ofdma_scheduler.py
+Needs: Python 3.9+, NumPy, Matplotlib (pip install numpy matplotlib)
+
+CODE (NO COMMENTS)
+~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+U, TTI, RB = 6, 2000, 1
+mean_snr_db = np.array([25, 20, 15, 10, 5, 0])
+mean_snr = 10**(mean_snr_db/10)
+
+rate = np.log2(1 + mean_snr * rng.exponential(1.0, (TTI, U)))
+
+def jain(x): return x.sum()**2 / (len(x) * (x**2).sum())
+
+def simulate(policy):
+    served = np.zeros(U); avg = np.ones(U)
+    for t in range(TTI):
+        if policy == 'RR':      u = t % U
+        elif policy == 'MaxCI': u = np.argmax(rate[t])
+        else:                   u = np.argmax(rate[t] / avg)
+        served[u] += rate[t, u]
+        inst = np.zeros(U); inst[u] = rate[t, u]
+        avg = 0.99*avg + 0.01*inst
+    return served / TTI
+
+print(f"{'Scheduler':>10} | " + " ".join(f"U{i+1:>5}" for i in range(U)) + " |  Total | Jain")
+res = {}
+for p in ('RR', 'MaxCI', 'PF'):
+    th = simulate(p)
+    res[p] = th
+    print(f"{p:>10} | " + " ".join(f"{v:6.3f}" for v in th) + f" | {th.sum():6.3f} | {jain(th):.3f}")
+
+colors = {'RR': '#90A4AE', 'MaxCI': '#E53935', 'PF': '#1E88E5'}
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.7), dpi=150, gridspec_kw={'width_ratios': [2, 1.2, 1.2]})
+idx = np.arange(U)
+for k, p in enumerate(res):
+    ax[0].bar(idx + (k - 1)*0.27, res[p], 0.27, color=colors[p], label=p)
+ax[0].set_xticks(idx)
+ax[0].set_xticklabels([f"U{i+1}" for i in range(U)])
+ax[0].set_ylabel("Throughput (b/s/Hz)")
+ax[0].set_title("Per-user throughput")
+ax[0].legend()
+ax[1].bar(list(res), [res[p].sum() for p in res], color=[colors[p] for p in res])
+ax[1].set_ylabel("b/s/Hz")
+ax[1].set_title("Total throughput")
+ax[2].bar(list(res), [jain(res[p]) for p in res], color=[colors[p] for p in res])
+ax[2].set_ylim(0, 1)
+ax[2].set_title("Jain's fairness index")
+for a in ax:
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig("exp21_ofdma.png")
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+python exp21_ofdma_scheduler.py
+------------------------------------------------------------------------------
+
+CONSOLE OUTPUT (VERIFIED – IDENTICAL TO THE LAB MANUAL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ Scheduler | U    1 U    2 U    3 U    4 U    5 U    6 |  Total | Jain
+        RR |  1.235  0.996  0.703  0.479  0.297  0.152 |  3.861 | 0.741
+     MaxCI |  6.061  1.630  0.199  0.015  0.002  0.000 |  7.906 | 0.264
+        PF |  1.689  1.375  1.038  0.741  0.476  0.257 |  5.576 | 0.778
+------------------------------------------------------------------------------
+
+GRAPH(S) SAVED IN THE SAME FOLDER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- exp21_ofdma.png (Figure 21.1)
+
+RESULT
+~~~~~~
+
+Max C/I gives the highest total throughput (7.906) but starves cell-edge users (Jain index 0.264). Round Robin shares time equally but wastes good channel conditions. Proportional Fair balances both, giving higher total throughput than Round Robin (5.576 vs 3.861) and the best fairness (0.778).
+
+
+
+==============================================================================
+PART C - OMNET++ AND WIRESHARK EXPERIMENTS (EX-22 to EX-27)
+==============================================================================
+
+==============================================================================
+EX-22 | OMNeT++ | Mobility and Handover in a Multi-Cell 5G/LTE Network
+==============================================================================
+
+Search tags: EX-22, Experiment 22, OMNeT++, Simu5G, INET, handover, multi-cell 5G, gNodeB, X2, LinearMobility, MultiCellHandover
+
+Written for: OMNeT++ 6.1, INET 4.5.4, Simu5G 1.3.0. Every module and parameter name was checked against these source releases; the simulation itself was not run here.
+
+IDE method (easiest): File > New > OMNeT++ Project (empty project) > right-click the project > Properties > Project References > tick inet4.5 and Simu5G > copy the files below into the project folder > right-click omnetpp.ini > Run As > OMNeT++ Simulation (Qtenv opens; press Run). Command-line method is given under *How to run*.
+
+FOLDER: `EX22/` (4 FILES)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ex22/
+  MultiCellHandover.ned
+  demo.xml
+  omnetpp.ini
+  plot_handover.py
+------------------------------------------------------------------------------
+
+FILE 1 – MULTICELLHANDOVER.NED
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
+import inet.networklayer.ipv4.RoutingTableRecorder;
+import inet.node.ethernet.Eth10G;
+import inet.node.inet.Router;
+import inet.node.inet.StandardHost;
+import simu5g.common.binder.Binder;
+import simu5g.common.carrierAggregation.CarrierAggregation;
+import simu5g.nodes.NR.NRUe;
+import simu5g.nodes.NR.gNodeB;
+import simu5g.nodes.Upf;
+import simu5g.world.radio.LteChannelControl;
+
+network MultiCellHandover
+{
+    parameters:
+        int numUe = default(3);
+        @display("bgb=1500,450");
+    submodules:
+        channelControl: LteChannelControl {
+            @display("p=50,25;is=s");
+        }
+        routingRecorder: RoutingTableRecorder {
+            @display("p=50,75;is=s");
+        }
+        configurator: Ipv4NetworkConfigurator {
+            @display("p=50,125");
+        }
+        binder: Binder {
+            @display("p=50,175;is=s");
+        }
+        carrierAggregation: CarrierAggregation {
+            @display("p=50,225;is=s");
+        }
+        server: StandardHost {
+            @display("p=1150,40;is=n;i=device/server");
+        }
+        router: Router {
+            @display("p=1000,40;i=device/smallrouter");
+        }
+        upf: Upf {
+            @display("p=850,40");
+        }
+        iUpf: Upf {
+            @display("p=750,110");
+        }
+        gnb1: gNodeB {
+            @display("p=250,200;is=vl");
+        }
+        gnb2: gNodeB {
+            @display("p=750,200;is=vl");
+        }
+        gnb3: gNodeB {
+            @display("p=1250,200;is=vl");
+        }
+        ue[numUe]: NRUe {
+            @display("p=50,200");
+        }
+    connections:
+        server.pppg++ <--> Eth10G <--> router.pppg++;
+        router.pppg++ <--> Eth10G <--> upf.filterGate;
+        upf.pppg++ <--> Eth10G <--> iUpf.pppg++;
+        iUpf.pppg++ <--> Eth10G <--> gnb1.ppp;
+        iUpf.pppg++ <--> Eth10G <--> gnb2.ppp;
+        iUpf.pppg++ <--> Eth10G <--> gnb3.ppp;
+        gnb1.x2++ <--> Eth10G <--> gnb2.x2++;
+        gnb1.x2++ <--> Eth10G <--> gnb3.x2++;
+        gnb2.x2++ <--> Eth10G <--> gnb3.x2++;
+}
+------------------------------------------------------------------------------
+
+FILE 2 – DEMO.XML
+~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+<config>
+    <interface hosts='*' address='10.x.x.x' netmask='255.255.255.0'/>
+</config>
+------------------------------------------------------------------------------
+
+FILE 3 – OMNETPP.INI
+~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+[General]
+network = MultiCellHandover
+sim-time-limit = 60s
+seed-set = ${repetition}
+output-scalar-file = ${resultdir}/${configname}-${iterationvarsf}#${repetition}.sca
+output-vector-file = ${resultdir}/${configname}-${iterationvarsf}#${repetition}.vec
+cmdenv-express-mode = true
+**.routingRecorder.enabled = false
+**.sctp.**.scalar-recording = false
+**.sctp.**.vector-recording = false
+**.vector-recording = true
+**.sctp.nagleEnabled = false
+**.sctp.enableHeartbeats = false
+
+*.configurator.config = xmldoc("demo.xml")
+
+**.mobility.constraintAreaMinX = 0m
+**.mobility.constraintAreaMinY = 0m
+**.mobility.constraintAreaMinZ = 0m
+**.mobility.constraintAreaMaxX = 1500m
+**.mobility.constraintAreaMaxY = 450m
+**.mobility.constraintAreaMaxZ = 0m
+**.mobility.initFromDisplayString = false
+
+**.downlink_interference = true
+**.uplink_interference = true
+**.ueTxPower = 26dBm
+**.eNodeBTxPower = 46dBm
+**.targetBler = 0.01
+**.blerShift = 5
+**.fbPeriod = 40tti
+
+*.carrierAggregation.numComponentCarriers = 1
+*.carrierAggregation.componentCarrier[0].numerologyIndex = 0
+*.carrierAggregation.componentCarrier[0].carrierFrequency = 2GHz
+*.carrierAggregation.componentCarrier[0].numBands = 50
+*.gnb*.cellularNic.numCarriers = 1
+*.gnb*.cellularNic.channelModel[0].componentCarrierModule = "carrierAggregation.componentCarrier[0]"
+*.ue[*].cellularNic.numCarriers = 1
+*.ue[*].cellularNic.nrChannelModel[0].componentCarrierModule = "carrierAggregation.componentCarrier[0]"
+
+*.gnb1.mobility.initialX = 250m
+*.gnb1.mobility.initialY = 200m
+*.gnb2.mobility.initialX = 750m
+*.gnb2.mobility.initialY = 200m
+*.gnb3.mobility.initialX = 1250m
+*.gnb3.mobility.initialY = 200m
+
+*.gnb*.numX2Apps = 2
+*.gnb*.x2App[*].server.localPort = 5000 + ancestorIndex(1)
+*.gnb1.x2App[0].client.connectAddress = "gnb2%x2ppp0"
+*.gnb1.x2App[1].client.connectAddress = "gnb3%x2ppp0"
+*.gnb2.x2App[0].client.connectAddress = "gnb1%x2ppp0"
+*.gnb2.x2App[1].client.connectAddress = "gnb3%x2ppp1"
+*.gnb3.x2App[0].client.connectAddress = "gnb1%x2ppp1"
+*.gnb3.x2App[1].client.connectAddress = "gnb2%x2ppp1"
+
+**.numUe = 3
+*.ue[*].macCellId = 0
+*.ue[*].masterId = 0
+*.ue[*].nrMacCellId = 1
+*.ue[*].nrMasterId = 1
+**.dynamicCellAssociation = true
+**.enableHandover = true
+
+*.ue[*].mobility.typename = "LinearMobility"
+*.ue[*].mobility.initialX = 50m
+*.ue[*].mobility.initialY = 200m
+*.ue[*].mobility.initialMovementHeading = 0deg
+*.ue[*].mobility.speed = ${speed = 5, 20, 40} mps
+
+*.server.numApps = 3
+*.server.app[*].typename = "UdpBasicApp"
+*.server.app[0].destAddresses = "ue[0]"
+*.server.app[1].destAddresses = "ue[1]"
+*.server.app[2].destAddresses = "ue[2]"
+*.server.app[*].destPort = 1000
+*.server.app[*].messageLength = 1000B
+*.server.app[*].sendInterval = 10ms
+*.server.app[*].startTime = 0.1s
+
+*.ue[*].numApps = 1
+*.ue[*].app[0].typename = "UdpSink"
+*.ue[*].app[0].localPort = 1000
+**.endToEndDelay.result-recording-modes = +mean
+------------------------------------------------------------------------------
+
+FILE 4 – PLOT_HANDOVER.PY (SERVING CELL AND THROUGHPUT OF UE[0])
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import glob
+import shlex
+import collections
+import matplotlib.pyplot as plt
+
+def read_vectors(path, wanted):
+    ids, data = {}, collections.defaultdict(lambda: ([], []))
+    for line in open(path):
+        if line.startswith('vector '):
+            p = shlex.split(line)
+            if p[3] in wanted and p[2].startswith('MultiCellHandover.ue[0]'):
+                ids[p[1]] = p[3]
+        elif line[:1].isdigit():
+            p = line.split()
+            if p[0] in ids:
+                t, v = data[ids[p[0]]]
+                t.append(float(p[-2]))
+                v.append(float(p[-1]))
+    return data
+
+def speed_of(path):
+    for line in open(path):
+        if line.startswith('attr iterationvars '):
+            return line.split('=')[-1].strip().strip('"').replace('mps', '').strip()
+    return '?'
+
+files = sorted(glob.glob('results/*.vec'))
+fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), dpi=150)
+for f in files:
+    s = speed_of(f)
+    d = read_vectors(f, {'servingCell:vector', 'throughput:vector'})
+    if 'servingCell:vector' in d:
+        t, v = d['servingCell:vector']
+        ax[0].step(t + [60], v + v[-1:], where='post', lw=2, label=f'{s} m/s')
+        print(f'speed {s} m/s : handovers of ue[0] = {max(len(v) - 1, 0)}')
+    if 'throughput:vector' in d:
+        t, v = d['throughput:vector']
+        ax[1].plot(t, [x / 1e6 for x in v], lw=1, label=f'{s} m/s')
+ax[0].set_title('Serving cell of ue[0] vs time')
+ax[0].set_xlabel('Time (s)')
+ax[0].set_ylabel('Serving cell')
+ax[1].set_title('Throughput of ue[0]')
+ax[1].set_xlabel('Time (s)')
+ax[1].set_ylabel('Throughput (Mbps)')
+for a in ax:
+    a.grid(True, alpha=0.3)
+    a.legend()
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig('exp22_handover.png')
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+cd ~/mobilecomputing/ex22
+opp_run -u Cmdenv -n .:$INET_ROOT/src:$SIMU5G_ROOT/src -l $INET_ROOT/src/INET -l $SIMU5G_ROOT/src/simu5g omnetpp.ini
+------------------------------------------------------------------------------
+This runs 3 simulations (speed = 5, 20, 40 m/s). Then:
+
+------------------------------------------------------------------------------
+python3 plot_handover.py
+------------------------------------------------------------------------------
+
+To see the handover messages, run in Qtenv (-u Qtenv), select ue[0], and in the log window filter on handover. You will see lines like the manual's log extract (measurement report → handover request over X2 → handover admitted → attached to cell 2).
+
+EXPECTED OUTPUT
+~~~~~~~~~~~~~~~
+
+- results/ gets one .sca and one .vec per speed.
+- plot_handover.py prints the number of handovers of ue[0] for each speed and saves exp22_handover.png (serving cell steps 1 → 2 → 3, throughput dips at each handover).
+- At 5 m/s the UE travels only 300 m in 60 s, so it stays in or just leaves cell 1; at 20 and 40 m/s it crosses into cells 2 and 3 → more handovers and more packet loss, matching the manual's Result.
+
+
+
+==============================================================================
+EX-23 | Wireshark | Cellular Protocol Analysis with Wireshark (GSM, GTP, S1AP, NGAP)
+==============================================================================
+
+Search tags: EX-23, Experiment 23, Wireshark, tshark, GSM, GTP, GTPv2, S1AP, NGAP, SCTP, display filters, flow graph
+
+STEP 0 – GET THE CAPTURE FILES
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Open https://wiki.wireshark.org/SampleCaptures in your browser and download one capture for each protocol (search the page for GSM, GTP, S1AP and NGAP). Save and rename them as gsm.pcap, gtp.pcap, s1ap.pcap, ngap.pcap in one folder. (If your lab gives captures, use those.)
+
+WIRESHARK DISPLAY FILTERS (TYPE IN THE FILTER BAR, PRESS ENTER)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+gsm_a.dtap || gsm_a.bssmap || gsm_map || gsm_sms
+gtp || gtpv2
+gtp.message == 0x10 || gtp.message == 0x11
+gtpv2.message_type == 32 || gtpv2.message_type == 33
+gtp.message == 0xff
+s1ap
+s1ap.procedureCode == 12
+s1ap.procedureCode == 9
+ngap
+ngap.procedureCode == 15
+ngap.procedureCode == 29
+sctp
+------------------------------------------------------------------------------
+
+(0x10/0x11 = Create PDP Context Request/Response, 32/33 = Create Session Request/Response, 0xff = G-PDU user data, S1AP 12 = Initial UE Message, S1AP 9 = Initial Context Setup, NGAP 15 = Initial UE Message, NGAP 29 = PDU Session Resource Setup.)
+
+GUI STEPS FOR THE SCREENSHOTS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Statistics > Protocol Hierarchy (screenshot).
+2. Apply each filter above, click one packet, expand the protocol in the details pane (screenshot).
+3. GTP: note the TEID of the G-PDU packets (right-click the TEID field > Apply as Column).
+4. Statistics > Flow Graph > tick *Limit to display filter* > Flow type: *General flow* (screenshot).
+
+TSHARK COMMANDS (RUN IN THE FOLDER WITH THE CAPTURES)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+tshark -r gsm.pcap -q -z io,phs
+tshark -r gsm.pcap -Y "gsm_a.dtap || gsm_a.bssmap || gsm_map || gsm_sms"
+tshark -r gtp.pcap -q -z io,phs
+tshark -r gtp.pcap -Y "gtp || gtpv2" -T fields -e frame.number -e ip.src -e ip.dst -e gtp.teid -e gtp.message -e gtpv2.message_type
+tshark -r s1ap.pcap -Y "s1ap" -T fields -e frame.number -e frame.time_relative -e s1ap.procedureCode
+tshark -r s1ap.pcap -Y "s1ap" -T fields -e frame.number -e _ws.col.Info
+tshark -r ngap.pcap -Y "ngap" -T fields -e frame.number -e frame.time_relative -e ngap.procedureCode
+tshark -r ngap.pcap -Y "ngap" -T fields -e frame.number -e _ws.col.Info
+tshark -r s1ap.pcap -q -z conv,sctp
+tshark -r ngap.pcap -q -z conv,sctp
+------------------------------------------------------------------------------
+
+On Windows, run these in Command Prompt from C:\Program Files\Wireshark or add that folder to PATH.
+
+EXPECTED OUTPUT (MESSAGE FLOWS YOU WILL IDENTIFY)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Protocol | Messages observed
+  GSM | Location Updating Request/Accept, CM Service Request, Setup, Call Proceeding, Alerting, Connect, Disconnect, Release
+  GTP | Create PDP Context Request/Response, G-PDU (tunnelled user IP packets), Delete PDP Context
+  S1AP | Initial UE Message (Attach Request), Downlink/Uplink NAS Transport (authentication, security mode), Initial Context Setup Request/Response
+  NGAP | NG Setup, Initial UE Message (Registration Request), Initial Context Setup, PDU Session Resource Setup Request/Response
+
+
+
+==============================================================================
+EX-24 | OMNeT++ | Mobile IP and Mobility Signalling
+==============================================================================
+
+Search tags: EX-24, Experiment 24, OMNeT++, INET, Mobile IPv6, MIPv6, home agent, care-of address, binding update, MobileIPDemo
+
+Written for: OMNeT++ 6.1, INET 4.5.4; names checked against the source, simulation not run here (built from INET's own examples/mobileipv6 network, renamed to the manual's node names mn, ha, cn).
+
+IDE method (easiest): File > New > OMNeT++ Project (empty project) > right-click the project > Properties > Project References > tick inet4.5 > copy the files below into the project folder > right-click omnetpp.ini > Run As > OMNeT++ Simulation (Qtenv opens; press Run). Command-line method is given under *How to run*.
+
+FOLDER: `EX24/` (3 FILES)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ex24/
+  MobileIPDemo.ned
+  omnetpp.ini
+  plot_mn_packets.py
+------------------------------------------------------------------------------
+
+FILE 1 – MOBILEIPDEMO.NED
+~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import inet.networklayer.configurator.ipv6.Ipv6FlatNetworkConfigurator;
+import inet.node.ethernet.EthernetSwitch;
+import inet.node.ipv6.Router6;
+import inet.node.wireless.AccessPoint;
+import inet.node.xmipv6.CorrespondentNode6;
+import inet.node.xmipv6.HomeAgent6;
+import inet.node.xmipv6.WirelessHost6;
+import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
+
+channel EthLine extends ned.DatarateChannel
+{
+    parameters:
+        delay = 0.1us;
+        datarate = 100Mbps;
+}
+
+network MobileIPDemo
+{
+    parameters:
+        **.mgmt.numChannels = 5;
+        @display("bgb=850,700");
+    submodules:
+        configurator: Ipv6FlatNetworkConfigurator {
+            @display("p=60,60;is=s");
+        }
+        radioMedium: Ieee80211ScalarRadioMedium {
+            @display("p=60,140;is=s");
+        }
+        ha: HomeAgent6 {
+            @display("p=250,330;i=abstract/router");
+        }
+        foreignRouter: Router6 {
+            @display("p=560,330");
+        }
+        coreRouter: Router6 {
+            @display("p=405,450");
+        }
+        apHome: AccessPoint {
+            @display("p=250,230;i=device/accesspoint_s");
+        }
+        apForeign: AccessPoint {
+            @display("p=560,230;i=device/accesspoint_s");
+        }
+        switch: EthernetSwitch {
+            @display("p=405,560;i=device/hub_s");
+        }
+        cn: CorrespondentNode6 {
+            @display("p=405,650");
+        }
+        mn: WirelessHost6 {
+            @display("p=100,200");
+        }
+    connections allowunconnected:
+        foreignRouter.ethg++ <--> EthLine <--> coreRouter.ethg++;
+        ha.ethg++ <--> EthLine <--> coreRouter.ethg++;
+        cn.ethg++ <--> EthLine <--> switch.ethg++;
+        switch.ethg++ <--> EthLine <--> coreRouter.ethg++;
+        apHome.ethg++ <--> EthLine <--> ha.ethg++;
+        apForeign.ethg++ <--> EthLine <--> foreignRouter.ethg++;
+}
+------------------------------------------------------------------------------
+
+FILE 2 – OMNETPP.INI
+~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+[General]
+network = MobileIPDemo
+sim-time-limit = 120s
+num-rngs = 3
+seed-set = 1
+**.mobility.rng-0 = 2
+record-eventlog = true
+**.vector-recording = true
+
+**.neighbourDiscovery.minIntervalBetweenRAs = 0.03s
+**.neighbourDiscovery.maxIntervalBetweenRAs = 0.07s
+
+*.radioMedium.mediumLimitCache.maxTransmissionPower = 2.0mW
+*.radioMedium.mediumLimitCache.minReceptionPower = -82dBm
+*.radioMedium.mediumLimitCache.minInterferencePower = -82dBm
+
+**.wlan*.mgmt.numAuthSteps = 4
+**.ap*.wlan*.mgmt.beaconInterval = 0.1s
+**.apHome.wlan*.mgmt.ssid = "HOME"
+**.apHome.wlan*.address = "10:AA:00:00:00:01"
+**.apHome.eth[0].address = "10:AE:00:00:00:02"
+**.apForeign.wlan*.mgmt.ssid = "FOREIGN"
+**.apForeign.wlan*.address = "10:AA:00:00:A1:01"
+**.apForeign.eth[0].address = "10:AE:00:00:A1:02"
+**.apHome.wlan*.radio.channelNumber = 1
+**.apForeign.wlan*.radio.channelNumber = 2
+**.mn.wlan*.radio.channelNumber = 0
+*.ap*.bridging.typename = "MacRelayUnit"
+
+**.wlan*.agent.activeScan = true
+**.wlan*.agent.defaultSsid = ""
+**.wlan*.agent.channelsToScan = "1 2"
+**.wlan*.agent.probeDelay = 0.1s
+**.wlan*.agent.minChannelTime = 0.15s
+**.wlan*.agent.maxChannelTime = 0.3s
+**.wlan*.agent.authenticationTimeout = 5s
+**.wlan*.agent.associationTimeout = 5s
+**.wlan*.bitrate = 2Mbps
+**.wlan*.mac.dcf.channelAccess.cwMin = 7
+**.radio.transmitter.power = 2.0mW
+**.analogModel.ignorePartialInterference = true
+
+**.eth*.duplexMode = true
+**.eth[*].queue.typename = "EthernetQosQueue"
+**.eth[*].queue.dataQueue.typename = "DropTailQueue"
+**.eth[*].queue.dataQueue.packetCapacity = 10
+**.forwarding = false
+
+**.constraintAreaMinX = 0m
+**.constraintAreaMinY = 0m
+**.constraintAreaMinZ = 0m
+**.constraintAreaMaxX = 850m
+**.constraintAreaMaxY = 700m
+**.constraintAreaMaxZ = 0m
+
+*.mn.mobility.typename = "LinearMobility"
+*.mn.mobility.initFromDisplayString = false
+*.mn.mobility.initialX = 100m
+*.mn.mobility.initialY = 200m
+*.mn.mobility.initialMovementHeading = 0deg
+*.mn.mobility.speed = 5mps
+*.mn.mobility.updateInterval = 0.1s
+
+*.cn.numApps = 1
+*.cn.app[0].typename = "UdpBasicApp"
+*.cn.app[0].destAddresses = "mn(ipv6)"
+*.cn.app[0].destPort = 1000
+*.cn.app[0].sendInterval = 50ms
+*.cn.app[0].messageLength = 500B
+*.cn.app[0].startTime = 10s
+
+*.mn.numApps = 1
+*.mn.app[0].typename = "UdpSink"
+*.mn.app[0].localPort = 1000
+------------------------------------------------------------------------------
+
+FILE 3 – PLOT_MN_PACKETS.PY
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import glob
+import shlex
+import collections
+import matplotlib.pyplot as plt
+
+f = sorted(glob.glob('results/*.vec'))[-1]
+vid, times = None, []
+for line in open(f):
+    if line.startswith('vector '):
+        p = shlex.split(line)
+        if p[2] == 'MobileIPDemo.mn.app[0]' and p[3] == 'packetReceived:vector(packetBytes)':
+            vid = p[1]
+    elif vid is not None and line.split(' ', 1)[0] == vid:
+        times.append(float(line.split()[-2]))
+
+per_sec = collections.Counter(int(t) for t in times)
+secs = list(range(0, 121))
+rate = [per_sec.get(s, 0) for s in secs]
+gaps = [s for s in secs[11:] if rate[s] == 0]
+print(f'Packets received by MN : {len(times)}')
+print(f'Seconds with no packets after start (handover gap) : {gaps}')
+
+plt.figure(figsize=(10, 3.8), dpi=150)
+plt.step(secs, rate, where='post', color='#1E88E5', lw=2)
+for s in gaps:
+    plt.axvspan(s, s + 1, color='#E53935', alpha=0.15)
+plt.title('Packets received by the MN')
+plt.xlabel('Time (s)')
+plt.ylabel('Packets received / s')
+plt.grid(True, alpha=0.3)
+plt.gca().spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig('exp24_mn_packets.png')
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+cd ~/mobilecomputing/ex24
+opp_run -u Cmdenv -n .:$INET_ROOT/src -l $INET_ROOT/src/INET omnetpp.ini
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+python3 plot_mn_packets.py
+------------------------------------------------------------------------------
+
+For the signalling sequence: run in Qtenv, then open results/General-#0.elog in the IDE (Sequence Chart). Filter on modules mn, ha, cn to see Router Advertisement → Binding Update → Binding Acknowledgement → tunnelled data → Return Routability (HoTI/CoTI/HoT/CoT) → Binding Update to CN.
+
+EXPECTED OUTPUT
+~~~~~~~~~~~~~~~
+
+- MN starts at x = 100 m near the home AP (x = 250 m) and walks at 5 m/s towards the foreign AP (x = 560 m).
+- plot_mn_packets.py prints the number of packets received by the MN and the seconds with zero packets (the handover gap); it saves exp24_mn_packets.png – about 20 packets/s, one short gap while the MN re-associates and sends the Binding Update, then restored.
+
+
+
+==============================================================================
+EX-25 | OMNeT++ | Ad Hoc Routing: Proactive (DSDV) versus Reactive (AODV)
+==============================================================================
+
+Search tags: EX-25, Experiment 25, OMNeT++, INET, MANET, AODV, DSDV, AodvRouter, DsdvRouter, packet delivery ratio, routing overhead, ManetNet
+
+Written for: OMNeT++ 6.1, INET 4.5.4. Names checked against the source; simulation not run here.
+
+IDE method (easiest): File > New > OMNeT++ Project (empty project) > right-click the project > Properties > Project References > tick inet4.5 > copy the files below into the project folder > right-click omnetpp.ini > Run As > OMNeT++ Simulation (Qtenv opens; press Run). Command-line method is given under *How to run*.
+
+FOLDER: `EX25/` (3 FILES)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ex25/
+  ManetNet.ned
+  omnetpp.ini
+  analyse_manet.py
+------------------------------------------------------------------------------
+
+FILE 1 – MANETNET.NED
+~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
+import inet.node.contract.INetworkNode;
+import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
+
+network ManetNet
+{
+    parameters:
+        int numHosts;
+        @display("bgb=600,600");
+    submodules:
+        radioMedium: Ieee80211ScalarRadioMedium {
+            @display("p=40,40;is=s");
+        }
+        configurator: Ipv4NetworkConfigurator {
+            config = xml("<config><interface hosts='*' address='145.236.x.x' netmask='255.255.0.0'/></config>");
+            @display("p=40,100;is=s");
+        }
+        host[numHosts]: <default("AodvRouter")> like INetworkNode {
+            @display("i=device/pocketpc_s;r=,,#707070");
+        }
+    connections allowunconnected:
+}
+------------------------------------------------------------------------------
+
+FILE 2 – OMNETPP.INI
+~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+[General]
+network = ManetNet
+sim-time-limit = 200s
+repeat = 5
+seed-set = ${repetition}
+num-rngs = 3
+**.mobility.rng-0 = 1
+**.wlan[*].mac.rng-0 = 2
+output-scalar-file = ${resultdir}/${configname}-${iterationvarsf}#${repetition}.sca
+output-vector-file = ${resultdir}/${configname}-${iterationvarsf}#${repetition}.vec
+**.vector-recording = false
+cmdenv-express-mode = true
+
+*.numHosts = ${n = 10, 20, 30}
+
+**.mobility.constraintAreaMinX = 0m
+**.mobility.constraintAreaMinY = 0m
+**.mobility.constraintAreaMinZ = 0m
+**.mobility.constraintAreaMaxX = 600m
+**.mobility.constraintAreaMaxY = 600m
+**.mobility.constraintAreaMaxZ = 0m
+*.host[*].mobility.typename = "RandomWaypointMobility"
+*.host[*].mobility.speed = uniform(1mps, 10mps)
+*.host[*].mobility.waitTime = 2s
+*.host[*].mobility.initFromDisplayString = false
+
+*.host[*].wlan[*].opMode = "g(erp)"
+*.host[*].wlan[*].bitrate = 6Mbps
+*.host[*].wlan[*].radio.transmitter.power = 2mW
+
+*.host[*].numApps = 1
+*.host[0].app[0].typename = "UdpBasicApp"
+*.host[0].app[0].destAddresses = "host[" + string(${n} - 1) + "](ipv4)"
+*.host[0].app[0].destPort = 5000
+*.host[0].app[0].messageLength = 512B
+*.host[0].app[0].sendInterval = 100ms
+*.host[0].app[0].startTime = 5s
+*.host[*].app[0].typename = "UdpSink"
+*.host[*].app[0].localPort = 5000
+**.endToEndDelay.result-recording-modes = +mean
+
+[Config AODV]
+description = "Reactive routing (AODV)"
+*.host[*].typename = "AodvRouter"
+
+[Config DSDV]
+description = "Proactive routing (DSDV)"
+*.host[*].typename = "DsdvRouter"
+*.host[*].dsdv.netmask = "255.255.0.0"
+------------------------------------------------------------------------------
+
+FILE 3 – ANALYSE_MANET.PY
+~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import glob
+import re
+import shlex
+import collections
+import matplotlib.pyplot as plt
+
+stats = collections.defaultdict(lambda: collections.defaultdict(list))
+for fn in glob.glob('results/*.sca'):
+    cfg, n, run = None, None, collections.defaultdict(float)
+    for line in open(fn):
+        if line.startswith('attr configname '):
+            cfg = line.split()[-1]
+        elif line.startswith('attr iterationvars '):
+            m = re.search(r'\$n=(\d+)', line)
+            n = int(m.group(1)) if m else None
+        elif line.startswith('scalar '):
+            p = shlex.split(line)
+            module, name, value = p[1], p[2], float(p[3])
+            if module.endswith('host[0].app[0]') and name == 'packetSent:count':
+                run['sent'] += value
+            elif module.endswith('.app[0]') and name == 'packetReceived:count':
+                run['recv'] += value
+            elif module.endswith('.app[0]') and name == 'endToEndDelay:mean' and value == value:
+                run['delay'] = value
+            elif name == 'packetSentToPeerBroadcast:count':
+                run['ctrl'] += value
+    if cfg and n and run['sent'] > 0:
+        stats[(cfg, n)]['pdr'].append(100 * run['recv'] / run['sent'])
+        stats[(cfg, n)]['delay'].append(1000 * run['delay'])
+        stats[(cfg, n)]['ovh'].append(run['ctrl'] / max(run['recv'], 1))
+
+def mean(v):
+    return sum(v) / len(v) if v else float('nan')
+
+print(f"{'Protocol':>9}{'Nodes':>7}{'PDR (%)':>10}{'Delay (ms)':>12}{'Overhead':>11}")
+rows = collections.defaultdict(dict)
+for cfg, n in sorted(stats):
+    s = stats[(cfg, n)]
+    rows[cfg][n] = (mean(s['pdr']), mean(s['delay']), mean(s['ovh']))
+    print(f"{cfg:>9}{n:>7}{rows[cfg][n][0]:10.2f}{rows[cfg][n][1]:12.2f}{rows[cfg][n][2]:11.2f}")
+
+titles = ['Packet delivery ratio (%)', 'End-to-end delay (ms)', 'Routing overhead (ctrl/data pkts)']
+colors = {'AODV': '#1E88E5', 'DSDV': '#FB8C00'}
+marks = {'AODV': 'o', 'DSDV': 's'}
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.6), dpi=150)
+for k in range(3):
+    for cfg in rows:
+        ns = sorted(rows[cfg])
+        ax[k].plot(ns, [rows[cfg][x][k] for x in ns], marker=marks.get(cfg, 'o'), color=colors.get(cfg), lw=2, label=cfg)
+    ax[k].set_title(titles[k], fontsize=10)
+    ax[k].set_xlabel('Number of nodes')
+    ax[k].grid(True, alpha=0.3)
+    ax[k].legend()
+    ax[k].spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig('exp25_aodv_vs_dsdv.png')
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+cd ~/mobilecomputing/ex25
+opp_run -u Cmdenv -c AODV -n .:$INET_ROOT/src -l $INET_ROOT/src/INET omnetpp.ini
+opp_run -u Cmdenv -c DSDV -n .:$INET_ROOT/src -l $INET_ROOT/src/INET omnetpp.ini
+python3 analyse_manet.py
+------------------------------------------------------------------------------
+
+Each config runs 3 node counts x 5 repetitions = 15 runs (200 s each).
+
+EXPECTED OUTPUT
+~~~~~~~~~~~~~~~
+
+A table Protocol | Nodes | PDR (%) | Delay (ms) | Overhead for AODV and DSDV at 10, 20, 30 nodes, and exp25_aodv_vs_dsdv.png with three line plots. Copy the PDR, delay and overhead values into the last two columns of the manual's table.
+
+- PDR = packets received at the last host / packets sent by host[0].
+- Delay = mean end-to-end delay at the receiver.
+- Routing overhead = 802.11 broadcast frames sent by all hosts / data packets delivered (AODV RREQ/hello and DSDV table updates are broadcast frames).
+
+Expected trend: AODV keeps a higher PDR under mobility; DSDV shows a constant, higher control overhead.
+
+
+
+==============================================================================
+EX-26 | OMNeT++ + Wireshark | Capturing Simulation Traffic in Wireshark
+==============================================================================
+
+Search tags: EX-26, Experiment 26, OMNeT++, INET, PcapRecorder, pcap, Wireshark, CaptureNet, ping, UDP, ARP
+
+Written for: OMNeT++ 6.1, INET 4.5.4 (checked against the source: numPcapRecorders, pcapFile, moduleNamePatterns, alwaysFlush exist in INET's PcapRecorder).
+
+IDE method (easiest): File > New > OMNeT++ Project (empty project) > right-click the project > Properties > Project References > tick inet4.5 > copy the files below into the project folder > right-click omnetpp.ini > Run As > OMNeT++ Simulation (Qtenv opens; press Run). Command-line method is given under *How to run*.
+
+FOLDER: `EX26/` (3 FILES)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ex26/
+  package.ned
+  CaptureNet.ned
+  omnetpp.ini
+------------------------------------------------------------------------------
+
+FILE 1 – PACKAGE.NED
+~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+package captureexample;
+------------------------------------------------------------------------------
+
+FILE 2 – CAPTURENET.NED
+~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+package captureexample;
+
+import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
+import inet.node.ethernet.Eth100M;
+import inet.node.inet.Router;
+import inet.node.inet.StandardHost;
+
+network CaptureNet
+{
+    submodules:
+        configurator: Ipv4NetworkConfigurator {
+            @display("p=80,60");
+        }
+        client: StandardHost {
+            @display("p=100,200");
+        }
+        router: Router {
+            @display("p=300,200");
+        }
+        server: StandardHost {
+            @display("p=500,200");
+        }
+    connections:
+        client.ethg++ <--> Eth100M <--> router.ethg++;
+        router.ethg++ <--> Eth100M <--> server.ethg++;
+}
+------------------------------------------------------------------------------
+
+FILE 3 – OMNETPP.INI
+~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+[General]
+network = captureexample.CaptureNet
+sim-time-limit = 20s
+
+*.client.numApps = 2
+*.client.app[0].typename = "PingApp"
+*.client.app[0].destAddr = "server"
+*.client.app[0].startTime = 1s
+*.client.app[1].typename = "UdpBasicApp"
+*.client.app[1].destAddresses = "server"
+*.client.app[1].destPort = 1000
+*.client.app[1].messageLength = 800B
+*.client.app[1].sendInterval = 100ms
+*.client.app[1].startTime = 2s
+
+*.server.numApps = 1
+*.server.app[0].typename = "UdpSink"
+*.server.app[0].localPort = 1000
+
+*.router.numPcapRecorders = 1
+*.router.pcapRecorder[0].pcapFile = "results/capture.pcap"
+*.router.pcapRecorder[0].moduleNamePatterns = "eth[*]"
+*.router.pcapRecorder[0].alwaysFlush = true
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+cd ~/mobilecomputing/ex26
+opp_run -u Cmdenv -n .:$INET_ROOT/src -l $INET_ROOT/src/INET omnetpp.ini
+------------------------------------------------------------------------------
+Then open results/capture.pcap in Wireshark, or use tshark:
+
+------------------------------------------------------------------------------
+tshark -r results/capture.pcap -q -z io,phs
+tshark -r results/capture.pcap -Y "arp"
+tshark -r results/capture.pcap -Y "icmp"
+tshark -r results/capture.pcap -Y "udp.port == 1000" | head -20
+tshark -r results/capture.pcap -q -z conv,ip
+tshark -r results/capture.pcap -q -z io,stat,1
+------------------------------------------------------------------------------
+
+In Wireshark: apply icmp, udp.port == 1000 and arp; Statistics > Conversations; Statistics > I/O Graphs (screenshots).
+
+EXPECTED OUTPUT
+~~~~~~~~~~~~~~~
+
+- ARP request/reply at t ≈ 1 s, ICMP Echo request/reply every 1 s from t = 1 s, UDP 800-byte datagrams (client → server port 1000) every 0.1 s from t = 2 s until 20 s.
+- Captured on both router interfaces, so each packet appears once per link it crosses.
+
+
+
+==============================================================================
+EX-27 | OMNeT++ + Python | Mini Project: Performance Evaluation of a Cellular Network
+==============================================================================
+
+Search tags: EX-27, Experiment 27, mini project, OMNeT++, Simu5G, Python, parameter study, numUe, throughput, delay, packet loss, analyse.py, .sca
+
+Written for: OMNeT++ 6.1, INET 4.5.4, Simu5G 1.3.0. Names checked against the source; analyse.py was tested on sample .sca files in OMNeT++ 6 format.
+
+IDE method (easiest): File > New > OMNeT++ Project (empty project) > right-click the project > Properties > Project References > tick inet4.5 and Simu5G > copy the files below into the project folder > right-click omnetpp.ini > Run As > OMNeT++ Simulation (Qtenv opens; press Run). Command-line method is given under *How to run*.
+
+FOLDER: `EX27/` (4 FILES – THE NETWORK IS THE SAME AS EX-22)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+------------------------------------------------------------------------------
+ex27/
+  MultiCellHandover.ned   (same file as EX-22)
+  demo.xml                (same file as EX-22)
+  omnetpp.ini
+  analyse.py
+------------------------------------------------------------------------------
+
+FILE 1 – MULTICELLHANDOVER.NED
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Use exactly the file from EX-22, File 1.
+
+FILE 2 – DEMO.XML
+~~~~~~~~~~~~~~~~~
+Use exactly the file from EX-22, File 2.
+
+FILE 3 – OMNETPP.INI (PARAMETER STUDY)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+[General]
+network = MultiCellHandover
+seed-set = ${repetition}
+cmdenv-express-mode = true
+**.routingRecorder.enabled = false
+**.sctp.**.scalar-recording = false
+**.sctp.**.vector-recording = false
+**.vector-recording = false
+**.sctp.nagleEnabled = false
+**.sctp.enableHeartbeats = false
+*.configurator.config = xmldoc("demo.xml")
+
+**.mobility.constraintAreaMinX = 0m
+**.mobility.constraintAreaMinY = 0m
+**.mobility.constraintAreaMinZ = 0m
+**.mobility.constraintAreaMaxX = 1500m
+**.mobility.constraintAreaMaxY = 450m
+**.mobility.constraintAreaMaxZ = 0m
+**.mobility.initFromDisplayString = false
+
+**.downlink_interference = true
+**.uplink_interference = true
+**.ueTxPower = 26dBm
+**.eNodeBTxPower = 46dBm
+**.targetBler = 0.01
+**.blerShift = 5
+**.fbPeriod = 40tti
+
+*.carrierAggregation.numComponentCarriers = 1
+*.carrierAggregation.componentCarrier[0].numerologyIndex = 0
+*.carrierAggregation.componentCarrier[0].carrierFrequency = 2GHz
+*.carrierAggregation.componentCarrier[0].numBands = 50
+*.gnb*.cellularNic.numCarriers = 1
+*.gnb*.cellularNic.channelModel[0].componentCarrierModule = "carrierAggregation.componentCarrier[0]"
+*.ue[*].cellularNic.numCarriers = 1
+*.ue[*].cellularNic.nrChannelModel[0].componentCarrierModule = "carrierAggregation.componentCarrier[0]"
+
+*.gnb1.mobility.initialX = 250m
+*.gnb1.mobility.initialY = 200m
+*.gnb2.mobility.initialX = 750m
+*.gnb2.mobility.initialY = 200m
+*.gnb3.mobility.initialX = 1250m
+*.gnb3.mobility.initialY = 200m
+
+*.gnb*.numX2Apps = 2
+*.gnb*.x2App[*].server.localPort = 5000 + ancestorIndex(1)
+*.gnb1.x2App[0].client.connectAddress = "gnb2%x2ppp0"
+*.gnb1.x2App[1].client.connectAddress = "gnb3%x2ppp0"
+*.gnb2.x2App[0].client.connectAddress = "gnb1%x2ppp0"
+*.gnb2.x2App[1].client.connectAddress = "gnb3%x2ppp1"
+*.gnb3.x2App[0].client.connectAddress = "gnb1%x2ppp1"
+*.gnb3.x2App[1].client.connectAddress = "gnb2%x2ppp1"
+
+[Config PerfEval]
+network = MultiCellHandover
+sim-time-limit = 60s
+repeat = 5
+output-scalar-file = ${resultdir}/${configname}-${iterationvarsf}#${repetition}.sca
+**.numUe = ${numUe = 10, 20, 40}
+*.ue[*].macCellId = 0
+*.ue[*].masterId = 0
+*.ue[*].nrMacCellId = 1
+*.ue[*].nrMasterId = 1
+**.dynamicCellAssociation = true
+**.enableHandover = true
+
+*.ue[*].mobility.typename = "LinearMobility"
+*.ue[*].mobility.initialX = uniform(50m, 1450m)
+*.ue[*].mobility.initialY = uniform(100m, 300m)
+*.ue[*].mobility.speed = 3mps
+
+*.server.numApps = ${numUe}
+*.server.app[*].typename = "UdpBasicApp"
+*.server.app[*].destAddresses = "ue[" + string(ancestorIndex(0)) + "]"
+*.server.app[*].destPort = 1000
+*.server.app[*].messageLength = 1000B
+*.server.app[*].sendInterval = 10ms
+*.server.app[*].startTime = uniform(0.1s, 0.2s)
+
+*.ue[*].numApps = 1
+*.ue[*].app[0].typename = "UdpSink"
+*.ue[*].app[0].localPort = 1000
+**.endToEndDelay.result-recording-modes = +mean
+------------------------------------------------------------------------------
+
+FILE 4 – ANALYSE.PY
+~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------
+import glob
+import re
+import shlex
+import collections
+import matplotlib.pyplot as plt
+
+SIM_TIME = 60.0
+data = collections.defaultdict(lambda: collections.defaultdict(list))
+
+for fn in glob.glob('results/*.sca'):
+    num_ue, sent, rcvd, rbytes, delays = None, 0.0, 0.0, 0.0, []
+    for line in open(fn):
+        if line.startswith('attr iterationvars '):
+            m = re.search(r'\$numUe=(\d+)', line)
+            if m:
+                num_ue = int(m.group(1))
+        elif line.startswith('scalar '):
+            parts = shlex.split(line)
+            module, name, value = parts[1], parts[2], float(parts[3])
+            if '.server.app' in module and name == 'packetSent:count':
+                sent += value
+            elif '.ue[' in module and name == 'packetReceived:count':
+                rcvd += value
+            elif '.ue[' in module and name == 'packetReceived:sum(packetBytes)':
+                rbytes += value
+            elif '.ue[' in module and name == 'endToEndDelay:mean' and value == value:
+                delays.append(value)
+    if num_ue is None or sent == 0:
+        continue
+    data[num_ue]['thr'].append(rbytes * 8 / SIM_TIME / num_ue / 1e6)
+    data[num_ue]['delay'].append(1000 * sum(delays) / max(len(delays), 1))
+    data[num_ue]['loss'].append(100 * (sent - rcvd) / sent)
+    data[num_ue]['rx'].append(rcvd / num_ue)
+
+def mean(v):
+    return sum(v) / len(v) if v else float('nan')
+
+ues = sorted(data)
+print('{:>6}{:>24}{:>22}{:>18}{:>18}'.format('UEs', 'Mean packets received', 'Throughput/UE (Mbps)', 'Mean delay (ms)', 'Packet loss (%)'))
+for n in ues:
+    d = data[n]
+    print(f"{n:>6}{mean(d['rx']):>24.1f}{mean(d['thr']):>22.3f}{mean(d['delay']):>18.3f}{mean(d['loss']):>18.2f}")
+
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.6), dpi=150)
+labels = [str(n) for n in ues]
+ax[0].bar(labels, [mean(data[n]['thr']) for n in ues], color='#1E88E5')
+ax[0].set_title('Throughput per UE')
+ax[0].set_ylabel('Throughput per UE (Mbps)')
+ax[1].bar(labels, [mean(data[n]['delay']) for n in ues], color='#FB8C00')
+ax[1].set_title('Delay')
+ax[1].set_ylabel('End-to-end delay (ms)')
+ax[2].bar(labels, [mean(data[n]['loss']) for n in ues], color='#E53935')
+ax[2].set_title('Packet loss')
+ax[2].set_ylabel('Packet loss (%)')
+for a in ax:
+    a.set_xlabel('Number of UEs')
+    a.grid(True, alpha=0.3)
+    a.spines[['top', 'right']].set_visible(False)
+plt.tight_layout()
+plt.savefig('exp27_performance.png')
+plt.show()
+------------------------------------------------------------------------------
+
+HOW TO RUN
+~~~~~~~~~~
+
+------------------------------------------------------------------------------
+cd ~/mobilecomputing/ex27
+opp_run -u Cmdenv -c PerfEval -n .:$INET_ROOT/src:$SIMU5G_ROOT/src -l $INET_ROOT/src/INET -l $SIMU5G_ROOT/src/simu5g omnetpp.ini
+python3 analyse.py
+------------------------------------------------------------------------------
+
+15 runs (3 UE counts x 5 repetitions, 60 s each). Use opp_runall -j2 opp_run ... (same arguments) to run two at a time.
+
+EXPECTED OUTPUT
+~~~~~~~~~~~~~~~
+
+A table UEs | Mean packets received | Throughput/UE (Mbps) | Mean delay (ms) | Packet loss (%) for 10, 20, 40 UEs and exp27_performance.png (blue throughput bars, orange delay bars, red loss bars). As the UE count rises, throughput per UE falls and delay and loss rise – the manual's Result.
+
+REPORT OUTLINE (STEP 8 OF THE ALGORITHM)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Objective · Scenario (3 gNBs 500 m apart, UPF, server, UEs at 3 m/s) · Parameters (table above) · Results (table + plot) · Discussion · Conclusion.
